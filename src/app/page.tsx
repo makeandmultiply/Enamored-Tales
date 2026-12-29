@@ -7,9 +7,10 @@ import { FilmsShowcase } from "@/components/FilmsShowcase";
 import { HomeFolioWall } from "@/components/HomeFolioWall";
 import { BrandLogo } from "@/components/BrandLogo";
 import { LotusDivider } from "@/components/LotusDivider";
-import { SCRIPT_SIGNATURES, STUDIO_CONTACT } from "@/data/portfolio";
+import { SCRIPT_SIGNATURES, STUDIO_CONTACT, WEDDING_STORIES } from "@/data/portfolio";
 
 export default function HomePage() {
+  const portrait = WEDDING_STORIES.find(story => story.slug === "kalyani-akshay")!;
   return (
     <>
       <HomeHero />
@@ -81,15 +82,13 @@ export default function HomePage() {
       {/* 5. The People Behind the Stories (mirrors kissago.in kg-home-team) */}
       <section className="paper-surface kg-section">
         <div className="mx-auto max-w-[1500px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-          <div className="lg:col-span-5 relative aspect-[4/5] overflow-hidden bg-[#1e2918]/10">
-            <Image
-              src="/projects/5-3.webp"
-              alt="Bride in orange silk lit from the side"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-            />
-          </div>
+          <Link href={`/weddings/${portrait.slug}`} className="lg:col-span-5 relative aspect-[4/5] overflow-hidden">
+            <Image src={portrait.coverImage} alt={portrait.coverAlt} style={{ objectPosition: portrait.coverPosition }} fill
+              sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-16 font-serif text-3xl text-white">
+              {portrait.couple} ↗
+            </span>
+          </Link>
 
           <div className="lg:col-span-7 space-y-6 max-w-2xl">
             <div className="flex items-center gap-4">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { HeroVideo } from "@/components/HeroVideo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FilmsShowcase } from "@/components/FilmsShowcase";
@@ -15,40 +14,12 @@ export const metadata: Metadata = {
 export default function FilmsPage() {
   return (
     <>
-      {/* Inner Hero */}
-      <section className="inner-hero">
-        <HeroVideo />
-        <div className="inner-hero-overlay" />
-
-        <div className="relative z-10 mx-auto max-w-[1500px] w-full px-6 sm:px-12 pb-16 sm:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="space-y-4">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#dfc798]">
-              Moving Pictures
-            </p>
-            <h1 className="inner-hero-title">Films</h1>
-          </div>
-          <p className="font-body text-sm sm:text-base text-[#f1ebd8]/80 max-w-md leading-relaxed">
-            Every celebration has a story that deserves to be relived. These
-            films bring together the sounds, emotions and raw moments that make
-            every wedding special in its own way.
-          </p>
-        </div>
-      </section>
-
-      {/* Dark Moss Films Archive */}
       <section className="moss-surface kg-section kg-section-dark">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="kg-section-head">
-            <div className="space-y-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#dfc798]">
-                The Films
-              </p>
-              <h2 className="kg-heading text-[#f1ebd8]">
-                Wedding films, <em>just as they happened.</em>
-              </h2>
-            </div>
-          </div>
-
+        <div className="mx-auto max-w-[1500px] pt-16">
+          <header className="mb-14 text-center text-[#f1ebd8]">
+            <p className="mb-4 font-mono text-xs tracking-[.22em] text-[#dfc798] uppercase">Moving pictures</p>
+            <h1 className="font-serif text-6xl sm:text-8xl">Films</h1>
+          </header>
           <FilmsShowcase />
         </div>
       </section>

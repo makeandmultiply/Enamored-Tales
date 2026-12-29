@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
 import { useRef, useState } from "react";
@@ -11,9 +12,9 @@ export function FilmsShowcase() {
 
   return (
     <>
-      <ul className="grid gap-10 md:grid-cols-2 md:gap-6">
+      <ul className="grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-14">
         {WEDDING_FILMS.map((film) => (
-          <li key={film.src}>
+          <li key={film.src} className="last:odd:md:col-span-2 last:odd:md:mx-auto last:odd:md:w-2/3">
             <button
               type="button"
               className="group block w-full cursor-pointer text-left text-[#f1ebd8]"
@@ -29,7 +30,7 @@ export function FilmsShowcase() {
                   alt=""
                   fill
                   sizes="(min-width: 768px) 48vw, 100vw"
-                  className="object-cover object-[50%_35%] opacity-90 transition-transform duration-700 motion-safe:group-hover:scale-105"
+                  className="object-cover object-[50%_38%] opacity-90 transition-transform duration-700 motion-safe:group-hover:scale-105"
                 />
                 <span className="relative grid size-16 place-items-center rounded-full border border-white/60 bg-black/25 backdrop-blur-sm group-hover:bg-black/50">
                   <Play size={22} fill="currentColor" />
@@ -39,6 +40,10 @@ export function FilmsShowcase() {
               <span className="mt-4 block font-serif text-4xl">{film.title}</span>
               <span className="font-mono text-xs uppercase tracking-widest text-[#dfc798]">{film.category}</span>
             </button>
+            <Link href={`/weddings/${film.slug}`}
+              className="mt-4 flex justify-between border-t border-[#dfc798]/30 pt-4 font-mono text-xs tracking-widest text-[#f1ebd8] uppercase hover:text-[#dfc798]">
+              <span>View album ↗</span><span>{film.count} frames</span>
+            </Link>
           </li>
         ))}
       </ul>

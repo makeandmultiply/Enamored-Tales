@@ -53,7 +53,7 @@ export function FeaturedStoriesCarousel() {
             >
               <Image
                 src={current.coverImage}
-                alt={current.coverAlt}
+                alt={current.coverAlt} style={{ objectPosition: current.coverPosition }}
                 fill
                 sizes="(max-width: 1024px) 65vw, 38vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -77,7 +77,7 @@ export function FeaturedStoriesCarousel() {
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center justify-between gap-4">
               <span data-reveal className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4c6244]">
-                {current.tag}
+                {current.tag} · {current.count} frames{current.film && " · Film"}
               </span>
               <span data-reveal className="font-mono text-xs tracking-[0.18em] text-[#1e2918]/55">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}

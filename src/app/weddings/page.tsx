@@ -14,42 +14,12 @@ export const metadata: Metadata = {
 export default function WeddingsPage() {
   return (
     <>
-      {/* Inner Hero */}
-      <section className="inner-hero">
-        <Image
-          src="/projects/6-1.webp"
-          alt="Nikhil and Ritika holding hands in the garden"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="inner-hero-overlay" />
-
-        <div className="relative z-10 mx-auto max-w-[1500px] w-full px-6 sm:px-12 pb-16 sm:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="space-y-4 max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#dfc798]">
-              Project Archive
-            </p>
-            <h1 className="inner-hero-title">Featured Stories</h1>
-          </div>
-          <p className="font-body text-sm sm:text-base text-[#f1ebd8]/80 max-w-md leading-relaxed">
-            From a walk along the waterfront to a ring exchange under flowers, explore our wedding films, portraits and family celebrations.
-          </p>
-        </div>
-      </section>
-
-      {/* The Stories Alternating Editorial Layout (matches kissago.in kg-stories) */}
       <section className="paper-surface kg-section">
-        <div className="mx-auto max-w-[1500px]">
-          <div className="kg-section-head">
-            <div className="space-y-3">
-              <p className="kg-eyebrow">The Stories</p>
-              <h2 className="kg-heading text-[#1e2918]">
-                Every frame, every film, <em>every little story.</em>
-              </h2>
-            </div>
-          </div>
+        <div className="mx-auto max-w-[1500px] pt-16">
+          <header className="mb-16 text-center">
+            <p className="kg-eyebrow mb-4">The collection</p>
+            <h1 className="font-serif text-5xl sm:text-7xl text-[#1e2918]">Featured <em>Stories</em></h1>
+          </header>
 
           <div className="space-y-24 sm:space-y-32">
             {WEDDING_STORIES.map((story, idx) => {
@@ -71,7 +41,8 @@ export default function WeddingsPage() {
                     >
                       <Image
                         src={story.coverImage}
-                        alt={story.coverAlt}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        alt={story.coverAlt} style={{ objectPosition: story.coverPosition }}
                         fill
                         sizes="(max-width: 1024px) 65vw, 38vw"
                         className="object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -98,7 +69,7 @@ export default function WeddingsPage() {
                     }`}
                   >
                     <p className="font-mono text-xs tracking-[0.2em] text-[#4c6244]">
-                      {story.indexLabel} &mdash; {story.tag}
+                      {story.indexLabel} &mdash; {story.tag} · {story.count} frames{story.film && " · Film"}
                     </p>
                     <h3 className="font-serif text-4xl sm:text-5xl text-[#1e2918] font-light leading-[1.06]">
                       <Link

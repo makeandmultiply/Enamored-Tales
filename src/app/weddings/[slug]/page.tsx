@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { LotusDivider } from "@/components/LotusDivider";
-import { GALLERY_PHOTOS, WEDDING_STORIES, WEDDING_FILMS } from "@/data/portfolio";
+import { ProjectAlbum } from "@/components/ProjectAlbum";
+import { getAlbum, WEDDING_STORIES, WEDDING_FILMS } from "@/data/portfolio";
 
 interface WeddingDetailProps {
   params: Promise<{ slug: string }>;
@@ -35,45 +36,24 @@ export default async function WeddingDetailPage({
 
   const story = WEDDING_STORIES[index];
   const nextStory = WEDDING_STORIES[(index + 1) % WEDDING_STORIES.length];
-  const film = WEDDING_FILMS.find((item) => item.src === `/videos/${story.film}.mp4`);
-  const storyPhotos = GALLERY_PHOTOS.filter((photo) =>
-    story.galleryIds.includes(photo.id)
-  );
+  const film = WEDDING_FILMS.find((item) => item.slug === slug);
+  const storyPhotos = getAlbum(story.slug);
 
   return (
     <>
-      {/* Fullscreen Story Hero */}
-      <section className="inner-hero">
-        <Image
-          src={story.coverImage}
-          alt={story.coverAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: story.coverPosition ?? "50% 32%" }}
-        />
-        <div className="inner-hero-overlay" />
-
-        <div className="relative z-10 mx-auto max-w-[1500px] w-full px-6 sm:px-12 pb-16 sm:pb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="space-y-4">
-            <Link
-              href="/weddings"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#dfc798] hover:text-[#f1ebd8] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Stories</span>
-            </Link>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#dfc798]/85">
-              {story.tag}
-            </p>
-            <h1 className="inner-hero-title">{story.couple}</h1>
-          </div>
-
-          <div className="text-left lg:text-right font-mono text-xs uppercase tracking-[0.18em] text-[#f1ebd8]/75 space-y-1.5">
-            <p>Project {story.indexLabel}</p>
-            <p>{storyPhotos.length} frames{film && ` · Film ${film.duration}`}</p>
-          </div>
+      <section className="moss-surface grid items-center gap-10 px-6 pt-32 pb-14 sm:px-12 lg:grid-cols-2 lg:px-[8vw]">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[60svh] overflow-hidden">
+          <Image src={story.coverImage} alt={story.coverAlt} style={{ objectPosition: story.coverPosition }} fill priority
+            sizes="(min-width: 1024px) 42vw, 90vw" className="object-cover" />
+        </div>
+        <div className="space-y-6 text-[#f1ebd8]">
+          <Link href="/portfolio" className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#dfc798]">
+            <ArrowLeft size={16} /> All albums
+          </Link>
+          <h1 className="font-serif text-5xl leading-none sm:text-7xl xl:text-8xl">{story.couple}</h1>
+          <p className="border-t border-[#dfc798]/40 pt-6 font-mono text-xs uppercase tracking-widest">
+            {story.tag} · {story.count} frames{film && ` · Film ${film.duration}`}
+          </p>
         </div>
       </section>
 
@@ -96,20 +76,7 @@ export default async function WeddingDetailPage({
           </div>
         </div>
 
-        <div className="mx-auto mt-16 max-w-[1300px] columns-1 gap-5 sm:columns-2">
-          {storyPhotos.map((photo) => (
-            <figure key={photo.id} className="mb-5 break-inside-avoid">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                sizes="(max-width: 640px) 100vw, 50vw"
-                className="h-auto w-full"
-              />
-            </figure>
-          ))}
-        </div>
+        <ProjectAlbum name={story.couple} photos={storyPhotos} />
 
         {film && (
           <div id="project-film" className="mx-auto mt-16 max-w-[1200px] scroll-mt-24">

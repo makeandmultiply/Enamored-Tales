@@ -15,14 +15,13 @@ export default function PortfolioPage() {
     <div className="paper-surface pt-32 sm:pt-40 pb-20 px-5 sm:px-12">
       <div className="mx-auto max-w-[1550px]">
         <header className="text-center max-w-2xl mx-auto space-y-4 mb-12">
-          <p className="kg-eyebrow">&infin; Endless Archive</p>
+          <p className="kg-eyebrow">The project archive</p>
           <h1 className="font-serif text-5xl sm:text-7xl font-light text-[#1e2918]">
             Gallery
           </h1>
           <LotusDivider tone="green" className="max-w-xs mx-auto" />
           <p className="kg-body mx-auto">
-            Unscripted rituals, quiet sunlit portraits, and celebrations across
-            our favourite projects. Select a photograph to explore its story.
+            Choose an album to see the full collection of photographs and films from that day.
           </p>
         </header>
 
