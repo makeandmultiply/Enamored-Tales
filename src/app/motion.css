@@ -45,7 +45,7 @@
        before reaching the reading area. No script or hydration is required. */
 
     :where(main, footer) :where(h1, h2, h3, h4, p, li, label, button, a, [role="img"], [data-reveal]):not(:where(
-      dialog *, [role="dialog"] *, figure *, li *, button *, a *, p *, h2 *, h3 *,
+      dialog *, [role="dialog"] *, .home-hero *, figure *, li *, button *, a *, p *, h2 *, h3 *,
       :has(img), :has(video), video + button, :focus-within
     )) {
       animation: story-rise auto cubic-bezier(.18,.65,.32,1) backwards;
@@ -53,7 +53,7 @@
       animation-range: cover 0% cover 20svh;
     }
 
-    main :is(h1, h2, h3):not(li *, dialog *, [role="dialog"] *, :focus-within) {
+    main :is(h1, h2, h3):not(.home-hero *, li *, dialog *, [role="dialog"] *, :focus-within) {
       animation-name: story-title;
       animation-range-end: cover 26svh;
     }
@@ -98,17 +98,17 @@
     .lotus-divider > svg { animation-name: story-bloom; }
 
     /* A top-of-page hero begins fully visible, then recedes as it leaves. */
-    main :is(.inner-hero, .home-hero) {
+    main .inner-hero {
       view-timeline-name: --hero;
     }
 
-    main :is(.inner-hero, .home-hero) > :is(video, img) {
+    main .inner-hero > :is(video, img) {
       animation: hero-distance auto linear both;
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
     }
 
-    main :is(.inner-hero, .home-hero) > div.relative:not(:focus-within) {
+    main .inner-hero > div.relative:not(:focus-within) {
       animation: hero-depart auto ease-in both;
       animation-timeline: --hero;
       animation-range: exit 12% exit 95%;
@@ -139,15 +139,94 @@
       animation-range-end: cover 40px;
     }
 
-    body > header::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--lotus), #b89357, var(--gold));
-      transform-origin: left;
-      animation: story-rule auto linear both;
-      animation-timeline: scroll(root);
-    }
   }
+}
+
+/* One extra viewport keeps the film pinned until the studio covers it. */
+.home-stage {
+  height: 200dvh;
+  margin-bottom: -100dvh;
+  isolation: isolate;
+}
+
+.home-hero {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: clip;
+  background: var(--green-dark);
+  color: white;
+}
+
+.home-stage + #folio {
+  position: relative;
+}
+
+.opening-mark {
+  position: fixed;
+  top: clamp(1.5rem, 4vw, 2rem);
+  left: clamp(1.5rem, 4vw, 3rem);
+  z-index: 40;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: translate 600ms var(--ease-out-expo), opacity 400ms ease;
+}
+
+body:has(.home-stage[data-revealed]) .opening-mark {
+  translate: 0 -180%;
+  opacity: 0;
+}
+
+.menu-trigger {
+  mix-blend-mode: difference;
+}
+
+.hero-wash,
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-wash {
+  background: linear-gradient(165deg, rgb(76 98 68 / 12%), rgb(76 98 68 / 32%) 52%, rgb(30 41 24 / 15%));
+  transition: opacity 650ms ease;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  text-shadow: 0 2px 14px rgb(20 28 16 / 65%), 0 1px 3px rgb(20 28 16 / 45%);
+  translate: 0 65%;
+  transition: translate 850ms var(--ease-out-expo), opacity 500ms ease;
+}
+
+.home-stage[data-revealed] :is(.hero-copy, .hero-wash) {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.home-hero > button {
+  opacity: 0;
+  transition: opacity 250ms;
+}
+
+.home-hero > button:is(:focus-visible, :hover),
+.home-hero > button[data-playing="false"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-mark, .hero-wash, .hero-copy, .home-hero > button {
+    transition: none;
+  }
+}
+
+@media (scripting: none) {
+  .hero-copy, .hero-wash { opacity: 1; translate: none; }
 }

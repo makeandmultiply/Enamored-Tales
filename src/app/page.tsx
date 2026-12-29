@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { HeroVideo } from "@/components/HeroVideo";
+import { HomeHero } from "@/components/HomeHero";
 import { FeaturedStoriesCarousel } from "@/components/FeaturedStoriesCarousel";
 import { FilmsShowcase } from "@/components/FilmsShowcase";
 import { HomeFolioWall } from "@/components/HomeFolioWall";
@@ -12,27 +12,7 @@ import { SCRIPT_SIGNATURES, STUDIO_CONTACT } from "@/data/portfolio";
 export default function HomePage() {
   return (
     <>
-      <section className="home-hero relative isolate flex h-[100svh] min-h-[540px] items-end overflow-hidden bg-[#141c10] text-[#f1ebd8]">
-        <HeroVideo />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,16,10,.48),transparent_28%,transparent_43%,rgba(9,14,8,.84))]" />
-        <div className="relative w-full px-6 pb-12 sm:px-12 lg:px-[7vw] lg:pb-[9vh]">
-          <p className="font-mono text-[10px] uppercase tracking-[0.23em] sm:text-xs">
-            Enamored Tales &mdash; Films &amp; Photography
-          </p>
-          <h1 className="mt-4 mb-7 font-serif text-5xl font-light leading-[0.98] tracking-tight sm:text-7xl lg:text-[5.5rem]">
-            Stories in Their{" "}
-            <em className="block text-[#efdab1] sm:inline">Truest Form.</em>
-          </h1>
-          <div className="flex flex-wrap items-center gap-5 pr-12 sm:gap-8">
-            <Link href="/contact" className="kg-glass-btn">
-              Check your date <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="#films" className="font-mono text-xs uppercase tracking-widest hover:underline">
-              Watch films
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* 2. Studio Introduction & Photo Wall (mirrors kissago.in kg-folio-section) */}
       <section id="folio" className="paper-surface kg-section">

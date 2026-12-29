@@ -9,14 +9,6 @@ import { InstagramIcon } from "@/components/InstagramIcon";
 import { BrandLogo } from "@/components/BrandLogo";
 import { STUDIO_CONTACT } from "@/data/portfolio";
 
-const HEADER_NAV = [
-  { href: "/", label: "HOME" },
-  { href: "/weddings", label: "STORIES" },
-  { href: "/films", label: "FILMS" },
-  { href: "/portfolio", label: "GALLERY" },
-  { href: "/about", label: "ABOUT" },
-];
-
 const OVERLAY_LINKS = [
   {
     href: "/",
@@ -65,25 +57,9 @@ const OVERLAY_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hoveredPreview, setHoveredPreview] = useState(
     OVERLAY_LINKS[0].preview
   );
-
-  // Light pages without a full-bleed dark hero at the top
-  const isLightTopPage =
-    pathname === "/portfolio" ||
-    pathname === "/contact" ||
-    pathname === "/careers" ||
-    pathname === "/privacy" ||
-    pathname === "/terms";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -100,114 +76,32 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const useDarkText = scrolled || isLightTopPage;
-
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? "bg-[#f1ebd8]/92 backdrop-blur-md border-b border-[#1e2918]/15 py-4 px-6 sm:px-12"
-            : isLightTopPage
-            ? "bg-[#f1ebd8]/85 backdrop-blur-sm border-b border-[#1e2918]/10 py-5 px-6 sm:px-12"
-            : "bg-gradient-to-b from-[#141c10]/65 to-transparent py-6 px-6 sm:px-12"
-        }`}
+      {pathname === "/" && (
+        <header className="opening-mark" aria-hidden="true">
+          <BrandLogo className="h-10 sm:h-12" />
+        </header>
+      )}
+      <button
+        type="button"
+        aria-label="Open full navigation menu"
+        aria-expanded={menuOpen}
+        aria-controls="site-menu"
+        onClick={() => setMenuOpen(true)}
+        className="menu-trigger fixed right-5 top-5 z-40 grid size-12 cursor-pointer place-content-center gap-2 sm:right-10 sm:top-8"
       >
-        <div className="mx-auto max-w-[1600px] flex items-center justify-between gap-6">
-          {/* Left Logo — ET. Monogram + Wordmark */}
-          <Link
-            href="/"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-3.5 group"
-            aria-label="Enamored Tales home"
-          >
-            <BrandLogo
-              variant="monogram"
-              tone={useDarkText ? "green" : "white"}
-              className="h-10 sm:h-11 transition-opacity group-hover:opacity-80"
-            />
-            <span
-              className={`hidden sm:inline-block lg:hidden xl:inline-block h-6 w-px ${
-                useDarkText ? "bg-[#1e2918]/20" : "bg-[#dfc798]/35"
-              }`}
-            />
-            <BrandLogo
-              variant="wordmark"
-              tone={useDarkText ? "green" : "paper"}
-              className="hidden sm:inline-block lg:hidden xl:inline-block h-7 md:h-8 transition-opacity group-hover:opacity-80"
-            />
-          </Link>
-
-          {/* Center/Right Inline Nav Links matching kissago.in */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-8"
-          >
-            {HEADER_NAV.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
-                    useDarkText
-                      ? active
-                        ? "text-[#1e2918] font-medium underline underline-offset-8 decoration-[#b79c6b]"
-                        : "text-[#1e2918]/70 hover:text-[#1e2918]"
-                      : active
-                      ? "text-[#dfc798] underline underline-offset-8 decoration-[#dfc798]"
-                      : "text-[#f1ebd8]/80 hover:text-[#dfc798]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Cluster: Check Your Date + Kissago-style Menu Toggle */}
-          <div className="flex items-center gap-4">
-            <Link
-              href="/contact"
-              className={`hidden md:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] px-4 py-2 border transition-colors ${
-                useDarkText
-                  ? "border-[#1e2918]/40 text-[#1e2918] hover:bg-[#1e2918] hover:text-[#f1ebd8]"
-                  : "border-[#dfc798]/55 text-[#f1ebd8] bg-[#141c10]/40 backdrop-blur-sm hover:bg-[#dfc798] hover:text-[#141c10]"
-              }`}
-            >
-              <span>Check your date</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open full navigation menu"
-              className={`inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] py-2 cursor-pointer transition-colors ${
-                useDarkText
-                  ? "text-[#1e2918] hover:text-[#4c6244]"
-                  : "text-[#f1ebd8] hover:text-[#dfc798]"
-              }`}
-            >
-              <span className="hidden sm:inline">Menu</span>
-              <span className="flex flex-col gap-1.5 w-6">
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-4 ml-auto bg-current" />
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
+        <span className="h-[2px] w-8 bg-white" />
+        <span className="h-[2px] w-8 bg-white" />
+      </button>
 
       {/* Fullscreen Editorial Menu Overlay (mirrors kissago.in menu-overlay) */}
       <div
+        id="site-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed inset-0 z-[70] moss-surface flex flex-col justify-between p-6 sm:p-12 transition-all duration-500 ${
+        className={`fixed inset-0 z-[70] overflow-y-auto moss-surface flex flex-col justify-between p-6 sm:p-12 transition-all duration-500 ${
           menuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"

@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { LotusDivider } from "@/components/LotusDivider";
 
 export function Preloader() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const [closing, setClosing] = useState(false);
@@ -30,7 +32,7 @@ export function Preloader() {
     return () => window.clearInterval(interval);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || pathname === "/") return null;
 
   return (
     <div

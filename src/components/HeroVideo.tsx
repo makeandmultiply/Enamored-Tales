@@ -64,6 +64,7 @@ export function HeroVideo() {
           if (player.paused) player.play().catch(() => setPlaying(false));
           else player.pause();
         }}
+        data-playing={playing}
         aria-label={playing ? "Pause background film" : "Play background film"}
         className="absolute bottom-5 right-5 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-sm hover:bg-black/50 sm:bottom-9 sm:right-10"
       >

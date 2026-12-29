@@ -27,7 +27,7 @@ function observeEntrances() {
     }
   });
   function watch(root: Element) {
-    const selector = ":is(main, footer) :is(h1, h2, h3, p, li, figure, a, button, label, .lotus-divider, [data-reveal], [role=img], div.overflow-hidden > img, video):not(dialog *, [role=dialog] *, figure *, li *, button *, a *, p *, h2 *, h3 *, video + button)";
+    const selector = ":is(main, footer) :is(h1, h2, h3, p, li, figure, a, button, label, .lotus-divider, [data-reveal], [role=img], div.overflow-hidden > img, video):not(.home-hero *, dialog *, [role=dialog] *, figure *, li *, button *, a *, p *, h2 *, h3 *, video + button)";
     if (root.matches(selector)) observer.observe(root);
     root.querySelectorAll(selector).forEach((item) => observer.observe(item));
   }
