@@ -13,7 +13,7 @@ export function LotusDivider({
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center gap-4 ${className}`}
+      className={`lotus-divider flex items-center justify-center gap-4 ${className}`}
     >
       <span
         className={`h-px flex-1 max-w-28 ${lineOpacity}`}

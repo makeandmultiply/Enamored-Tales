@@ -11,7 +11,7 @@ import { SCRIPT_SIGNATURES, STUDIO_CONTACT } from "@/data/portfolio";
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate flex h-[100svh] min-h-[540px] items-end overflow-hidden bg-[#141c10] text-[#f1ebd8]">
+      <section className="home-hero relative isolate flex h-[100svh] min-h-[540px] items-end overflow-hidden bg-[#141c10] text-[#f1ebd8]">
         <HeroVideo />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,16,10,.48),transparent_28%,transparent_43%,rgba(9,14,8,.84))]" />
         <div className="relative w-full px-6 pb-12 sm:px-12 lg:px-[7vw] lg:pb-[9vh]">
@@ -142,6 +142,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[#dfc798]/70 font-serif text-xl sm:text-2xl">
             {SCRIPT_SIGNATURES.map((label, idx) => (
               <span
+                data-reveal
                 key={label}
                 className={
                   idx === 0 ? "text-[#f1ebd8] font-medium" : "opacity-75"

@@ -76,10 +76,10 @@ export function FeaturedStoriesCarousel() {
           {/* Right: Story Narrative + Controls */}
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4c6244]">
+              <span data-reveal className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4c6244]">
                 {current.tag}
               </span>
-              <span className="font-mono text-xs tracking-[0.18em] text-[#1e2918]/55">
+              <span data-reveal className="font-mono text-xs tracking-[0.18em] text-[#1e2918]/55">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(WEDDING_STORIES.length).padStart(2, "0")}
               </span>

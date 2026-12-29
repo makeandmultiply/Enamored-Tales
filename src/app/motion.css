@@ -1,0 +1,153 @@
+/* Keep related controls and their labels on the same scroll timeline. */
+@keyframes story-rise {
+  from { opacity: 0.08; translate: 0 26px; }
+}
+
+@keyframes story-title {
+  from { opacity: 0.18; translate: 0 42px; clip-path: inset(0 0 85%); }
+  to { clip-path: inset(-12% -5%); }
+}
+
+@keyframes story-frame {
+  from { opacity: 0.25; clip-path: inset(8% 5% 16%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes story-focus {
+  from { scale: 1.09; }
+  to { scale: 1; }
+}
+
+@keyframes story-rule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes story-bloom {
+  from { scale: 0.45; rotate: -12deg; opacity: 0; }
+}
+
+@keyframes hero-distance {
+  to { scale: 1.12; translate: 0 4%; }
+}
+
+@keyframes hero-depart {
+  to { opacity: 0; translate: 0 -4vh; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-in-view:not(:focus-within) {
+    animation: story-rise 560ms var(--ease-out-expo);
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 20vh) {
+    /* Use viewport distances so both short labels and tall portraits settle
+       before reaching the reading area. No script or hydration is required. */
+
+    :where(main, footer) :where(h1, h2, h3, h4, p, li, label, button, a, [role="img"], [data-reveal]):not(:where(
+      dialog *, [role="dialog"] *, figure *, li *, button *, a *, p *, h2 *, h3 *,
+      :has(img), :has(video), video + button, :focus-within
+    )) {
+      animation: story-rise auto cubic-bezier(.18,.65,.32,1) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 20svh;
+    }
+
+    main :is(h1, h2, h3):not(li *, dialog *, [role="dialog"] *, :focus-within) {
+      animation-name: story-title;
+      animation-range-end: cover 26svh;
+    }
+
+    /* Frame the whole tile so hover zoom and captions stay aligned. */
+    main :where(figure, a:has(> img), button:has(> img), div:has(> img), li:has(video, img), #project-film video):not(
+      dialog *, [role="dialog"] *, figure *, li *, button *, :focus-within
+    ) {
+      view-timeline-name: --frame;
+      animation: story-frame auto cubic-bezier(.28,.4,.32,1) backwards;
+      animation-timeline: --frame;
+      animation-range: cover 0% cover 32svh;
+    }
+
+    main :is(figure, a, button, div, li):nth-child(3n + 2):has(> img, > button img) {
+      animation-range-start: cover 4svh;
+    }
+
+    main :is(figure, a, button, div, li):nth-child(3n):has(> img, > button img) {
+      animation-range-start: cover 8svh;
+    }
+
+    main :is(figure, a, button, div) > img.object-cover:not(dialog *, [role="dialog"] *),
+    main li > button > span > img.object-cover {
+      animation: story-focus auto linear both;
+      animation-timeline: --frame;
+      animation-range: cover 0% cover 85%;
+    }
+
+    .lotus-divider {
+      view-timeline-name: --lotus;
+    }
+
+    .lotus-divider > :is(span, svg) {
+      animation: story-rule auto ease-out backwards;
+      animation-timeline: --lotus;
+      animation-range: cover 0% cover min(120px, 18svh);
+    }
+
+    .lotus-divider > span:first-child { transform-origin: right; }
+    .lotus-divider > span:last-child { transform-origin: left; }
+    .lotus-divider > svg { animation-name: story-bloom; }
+
+    /* A top-of-page hero begins fully visible, then recedes as it leaves. */
+    main :is(.inner-hero, .home-hero) {
+      view-timeline-name: --hero;
+    }
+
+    main :is(.inner-hero, .home-hero) > :is(video, img) {
+      animation: hero-distance auto linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    main :is(.inner-hero, .home-hero) > div.relative:not(:focus-within) {
+      animation: hero-depart auto ease-in both;
+      animation-timeline: --hero;
+      animation-range: exit 12% exit 95%;
+    }
+
+    main .kg-section-head, main .kg-section-dark .kg-section-head {
+      position: relative;
+      border-bottom-color: transparent;
+      view-timeline-name: --chapter;
+    }
+
+    .kg-section-head::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left;
+      animation: story-rule auto ease-out backwards;
+      animation-timeline: --chapter;
+      animation-range: entry 25% cover 45%;
+    }
+
+    .kg-section-dark .kg-section-head::after { background: var(--rule-dark); }
+
+    /* Bottom links have only the footer padding left to travel. */
+    footer > div > div:last-child :is(p, a, button) {
+      animation-range-end: cover 40px;
+    }
+
+    body > header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--lotus), #b89357, var(--gold));
+      transform-origin: left;
+      animation: story-rule auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}

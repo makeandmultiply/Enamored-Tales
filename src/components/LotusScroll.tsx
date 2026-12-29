@@ -15,7 +15,41 @@ const petals = [
   { x: 88, y: 0.61, size: 31, speed: 0.46 },
 ];
 
+// Older browsers can reveal a group on entry even without view timelines.
+function observeEntrances() {
+  if (CSS.supports("(animation-timeline: view()) and (animation-range: cover 0% cover 20vh)")) {
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("story-in-view", entry.isIntersecting);
+    }
+  });
+  function watch(root: Element) {
+    const selector = ":is(main, footer) :is(h1, h2, h3, p, li, figure, a, button, label, .lotus-divider, [data-reveal], [role=img], div.overflow-hidden > img, video):not(dialog *, [role=dialog] *, figure *, li *, button *, a *, p *, h2 *, h3 *, video + button)";
+    if (root.matches(selector)) observer.observe(root);
+    root.querySelectorAll(selector).forEach((item) => observer.observe(item));
+  }
+
+  watch(document.body);
+  const updates = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof Element) watch(node);
+      }
+    }
+  });
+  updates.observe(document.body, { childList: true, subtree: true });
+  return () => {
+    observer.disconnect();
+    updates.disconnect();
+    document.querySelectorAll(".story-in-view").forEach((item) => item.classList.remove("story-in-view"));
+  };
+}
+
 function enableScroll(layer: HTMLDivElement) {
+  const disconnectEntrances = observeEntrances();
   const lenis = new Lenis({
     autoRaf: true,
     lerp: 0.095,
@@ -67,6 +101,7 @@ function enableScroll(layer: HTMLDivElement) {
     observer.disconnect();
     document.removeEventListener("toggle", syncOverlay, true);
     layer.removeAttribute("data-moving");
+    disconnectEntrances?.();
     lenis.destroy();
   };
 }

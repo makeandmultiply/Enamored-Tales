@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Courier_Prime, DM_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./motion.css";
 import { LotusScroll } from "@/components/LotusScroll";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
