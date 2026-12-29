@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Courier_Prime, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./motion.css";
+import "./editorial.css";
 import { LotusScroll } from "@/components/LotusScroll";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -23,13 +24,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const courier = Courier_Prime({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-courier",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Enamored Tales — Wedding Films and Photography",
@@ -47,8 +41,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} ${courier.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,500&amp;display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" />
+      </head>
       <body className="min-h-screen flex flex-col paper-surface text-[#1e2918]">
         <Preloader />
         <LotusScroll />

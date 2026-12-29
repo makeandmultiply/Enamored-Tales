@@ -17,16 +17,16 @@ export function ProjectAlbum({ name, photos }: { name: string; photos: Photo[] }
   }
 
   return (
-    <div className="mx-auto mt-16 max-w-[1440px]">
-      <div className="mb-8 flex justify-between border-b border-[#1e2918]/20 pb-4 kg-eyebrow">
+    <div className="project-album">
+      <div className="flex justify-between px-[4vw] py-6 caption">
         <span>{name}</span><span>{photos.length} frames</span>
       </div>
-      <div className="flex flex-wrap items-center gap-2 sm:gap-5">
+      <div className="photo-mosaic">
         {photos.map((photo, i) => (
           <button type="button" key={photo.src}
-            className={`group cursor-zoom-in overflow-hidden ${photo.width > photo.height ? "w-full" : "basis-[45%] grow"}`}
+            className="relative cursor-zoom-in overflow-hidden"
             onClick={() => { setIndex(i); viewer.current?.showModal(); }}>
-            <Image {...photo} alt={photo.alt} sizes="100vw" className="h-auto max-h-[90svh] w-full object-contain transition-transform duration-700 motion-safe:group-hover:scale-[1.025]" />
+            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 50vw, 33vw" className="object-cover" />
           </button>
         ))}
       </div>

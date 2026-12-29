@@ -46,11 +46,12 @@ interface Project {
   // Lead portrait, companion portrait, then additional captions.
   frames: [string, string][];
   film?: string;
+  heroFocus?: number;
 }
 
 const projects: Project[] = [
   {
-    slug: "kalyani-akshay",
+    slug: "kalyani-akshay", heroFocus: 12,
     couple: "Kalyani & Akshay",
     tag: "Engagements",
     title: "A ring among the flowers",
@@ -68,7 +69,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "civil-wedding",
+    slug: "civil-wedding", heroFocus: 10,
     couple: "A Civil Wedding",
     tag: "Weddings",
     title: "Beneath the banyan",
@@ -103,7 +104,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "saurabh-pradnya", couple: "Saurabh & Pradnya", tag: "Engagements", film: "sp",
+    slug: "saurabh-pradnya", heroFocus: 10, couple: "Saurabh & Pradnya", tag: "Engagements", film: "sp",
     title: "A change of colour",
     excerpt: "The deep teal of Pradnya’s sari almost disappears into the leaves. Inside, the pair trade those cool greens for bright red silk and a curtain of lights.",
     frames: [
@@ -129,7 +130,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "nikhil-ritika", couple: "Nikhil & Ritika", tag: "Engagements", film: "nikhil-ritika",
+    slug: "nikhil-ritika", heroFocus: 10, couple: "Nikhil & Ritika", tag: "Engagements", film: "nikhil-ritika",
     title: "Hand in hand",
     excerpt: "A garden portrait opens Nikhil and Ritika’s engagement. Their hands meet again under the flowers for the ring exchange and later over the cake.",
     frames: [
@@ -146,7 +147,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "neha-kautuk", couple: "Neha & Kautuk", tag: "Engagements",
+    slug: "neha-kautuk", heroFocus: 10, couple: "Neha & Kautuk", tag: "Engagements",
     title: "The path through the trees",
     excerpt: "Neha and Kautuk walk close together on a winding path. The camera moves in until only their clasped hands remain in the frame.",
     frames: [
@@ -157,7 +158,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "after-dark", couple: "After Dark", tag: "Weddings",
+    slug: "after-dark", heroFocus: 25, couple: "After Dark", tag: "Weddings",
     title: "A pocket of light",
     excerpt: "A narrow beam catches the bride’s face and the edge of her orange sari. In the monochrome portraits, it traces the couple’s profiles and the rows of empty seats.",
     frames: [
@@ -168,7 +169,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "pranali-vivek-engagement", couple: "Pranali & Vivek", tag: "Engagements", film: "vp",
+    slug: "pranali-vivek-engagement", heroFocus: 37, couple: "Pranali & Vivek", tag: "Engagements", film: "vp",
     title: "A turn on the dance floor",
     excerpt: "Still frames from the engagement reel follow Pranali and Vivek from the shade of the trees to the party, where the lights catch the silver in her gown.",
     frames: [
@@ -179,7 +180,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "shreeraj", couple: "Shreeraj", tag: "Portraits",
+    slug: "shreeraj", heroFocus: 35, couple: "Shreeraj", tag: "Portraits",
     title: "Green silk and gold",
     excerpt: "The folds of a green sari fill the frame. A stack of bangles, a gold border and two hands resting together draw the eye between portraits.",
     frames: [
@@ -190,7 +191,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "sp-wedding", couple: "S & P", tag: "Weddings",
+    slug: "sp-wedding", heroFocus: 67, couple: "S & P", tag: "Weddings",
     title: "Under the arch",
     excerpt: "The groom stands alone beneath an arch of leaves. In the next portrait the couple share the doorway, surrounded by the same curves and bands of colour.",
     frames: [
@@ -203,7 +204,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "gateway", couple: "By the Gateway", tag: "Portraits",
+    slug: "gateway", heroFocus: 68, couple: "By the Gateway", tag: "Portraits",
     title: "A lotus by the harbour",
     excerpt: "The Gateway of India rises through the haze behind the couple. A single lotus and a small bouquet bring colour to their cream outfits.",
     frames: [
@@ -228,7 +229,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "maternity", couple: "In Waiting", tag: "Maternity",
+    slug: "maternity", heroFocus: 14, couple: "In Waiting", tag: "Maternity",
     title: "In the studio",
     excerpt: "A sweep of red lace gives way to a long black train. The final portrait strips the scene back to a pale dress, a seat and a soft white background.",
     frames: [
@@ -240,7 +241,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "golden-baby-shower", couple: "A Shower in Gold", tag: "Baby showers",
+    slug: "golden-baby-shower", heroFocus: 11, couple: "A Shower in Gold", tag: "Baby showers",
     title: "Beneath the flowers",
     excerpt: "Pink and white flowers surround the parents-to-be. Away from the decorated stage, a few candles light a quieter portrait of the two together.",
     frames: [
@@ -252,7 +253,7 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "by-the-sea", couple: "By the Sea", tag: "Portraits", film: "coast",
+    slug: "by-the-sea", heroFocus: 50, couple: "By the Sea", tag: "Portraits", film: "coast",
     title: "From the hills to the shore",
     excerpt: "In the hills, the two lean in until their foreheads touch. At the water’s edge they run across the wet sand, then light sparklers as the last daylight disappears.",
     frames: [
@@ -277,6 +278,7 @@ export const WEDDING_STORIES = projects.map(({ frames, ...project }, index) => {
     ...project,
     indexLabel: String(index + 1).padStart(2, "0"),
     coverPosition: ["7_7", "8-2", "4_23", "12_53", "0_43", "10_8", "16_19"].includes(frames[0][0]) ? "50% 5%" : "50% 50%",
+    heroPosition: "50% " + (project.heroFocus ?? 20) + "%",
     coverImage: imagePath(frames[0][0]),
     coverAlt: frames[0][1],
     secondaryImage: imagePath(frames[1][0]),

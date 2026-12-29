@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import { STUDIO_CONTACT } from "@/data/portfolio";
@@ -87,14 +87,8 @@ export function HomeHero() {
         <HeroVideo />
         <div className="hero-wash" />
         <div className="hero-copy">
-          <p className="font-mono text-[10px] uppercase tracking-[0.23em] sm:text-xs">
-            Enamored Tales &mdash; Films &amp; Photography
-          </p>
-          <h1 className="my-5 font-serif text-5xl font-light leading-[0.98] tracking-tight sm:text-7xl lg:text-[5.5rem]">
-            Stories in Their{" "}
-            <em className="block text-[#f6e4bc] sm:inline">Truest Form.</em>
-          </h1>
-          <p className="font-mono text-[10px] tracking-[0.18em] sm:text-xs">
+          <h1>Stories in their <em>truest form.</em></h1>
+          <p className="caption">
             {STUDIO_CONTACT.tagline}
           </p>
         </div>

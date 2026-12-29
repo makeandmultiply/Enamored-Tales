@@ -1,8 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { GALLERY_CATEGORIES, WEDDING_STORIES, type GalleryCategory } from "@/data/portfolio";
 import { ProjectGrid } from "./ProjectGrid";
+
+const entries = [
+  ["Weddings", "pink-and-marigold"],
+  ["Pre-wedding", "pranali-vivek-pre-wedding"],
+  ["Engagements", "kalyani-akshay"],
+] as const;
 
 export function PortfolioGallery() {
   const [category, setCategory] = useState<GalleryCategory>("All");
@@ -10,17 +17,33 @@ export function PortfolioGallery() {
 
   return (
     <>
-      <div aria-label="Filter albums" role="group" className="mb-12 flex flex-wrap justify-center gap-x-6 gap-y-2 border-y border-[#1e2918]/20 py-4">
-        {GALLERY_CATEGORIES.map(tag => (
-          <button key={tag} type="button" aria-pressed={category === tag}
-            onClick={() => setCategory(tag)}
-            className="cursor-pointer border-b border-transparent py-3 font-mono text-[11px] tracking-[.14em] uppercase text-[#536449] hover:text-[#1e2918] aria-pressed:border-[#936b39] aria-pressed:text-[#1e2918]">
-            {tag}
-          </button>
-        ))}
+      <div className="gallery-doors">
+        {entries.map(([tag, slug], index) => {
+          const story = WEDDING_STORIES.find(item => item.slug === slug)!;
+          return (
+            <a href="#albums" key={tag} onClick={() => setCategory(tag)}>
+              <Image src={index === 1 ? "/projects/0_117.webp" : story.coverImage} alt="" fill
+                priority sizes="(max-width: 720px) 100vw, 33vw"
+                className="object-cover" style={{objectPosition: index === 1 ? "center" : "50% 23%"}} />
+              <span>{tag}</span>
+            </a>
+          );
+        })}
       </div>
-      <p className="sr-only" aria-live="polite">{projects.length} albums</p>
-      <ProjectGrid projects={projects} />
+      <section className="archive" id="albums">
+        <div className="archive-filters" aria-label="Filter albums" role="group">
+          {GALLERY_CATEGORIES.map(tag => (
+            <button key={tag} type="button" aria-pressed={category === tag} onClick={() => setCategory(tag)}>
+              {tag === "All" ? "All projects" : tag} ↓
+            </button>
+          ))}
+        </div>
+        <header aria-live="polite">
+          <p className="caption">Enamored Tales &nbsp; / &nbsp; {projects.length} {projects.length === 1 ? "project" : "projects"}</p>
+          <h1>{category === "All" ? "Photography gallery" : category}</h1>
+        </header>
+        <ProjectGrid projects={projects} mosaic />
+      </section>
     </>
   );
 }

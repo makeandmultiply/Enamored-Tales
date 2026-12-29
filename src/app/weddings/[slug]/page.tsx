@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { LotusDivider } from "@/components/LotusDivider";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import { ProjectAlbum } from "@/components/ProjectAlbum";
 import { getAlbum, WEDDING_STORIES, WEDDING_FILMS } from "@/data/portfolio";
 
@@ -41,76 +40,41 @@ export default async function WeddingDetailPage({
 
   return (
     <>
-      <section className="moss-surface grid items-center gap-10 px-6 pt-32 pb-14 sm:px-12 lg:grid-cols-2 lg:px-[8vw]">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[60svh] overflow-hidden">
-          <Image src={story.coverImage} alt={story.coverAlt} style={{ objectPosition: story.coverPosition }} fill priority
-            sizes="(min-width: 1024px) 42vw, 90vw" className="object-cover" />
+      <section className="inner-hero story-hero">
+        <Image src={story.coverImage} alt={story.coverAlt} fill priority sizes="100vw"
+          className="object-cover" style={{ objectPosition: story.heroPosition }} />
+        <div className="relative">
+          <div>
+            <span className="caption">— &nbsp; {story.tag}{film && " · Film"}</span>
+            <h1>{story.couple.split(" & ").map((part, i) =>
+              <span key={part}>{i > 0 && <em> &amp; </em>}{part}</span>)}</h1>
+          </div>
+          <p>Enamored Tales<br />Photography &amp; Film</p>
         </div>
-        <div className="space-y-6 text-[#f1ebd8]">
-          <Link href="/portfolio" className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#dfc798]">
-            <ArrowLeft size={16} /> All albums
-          </Link>
-          <h1 className="font-serif text-5xl leading-none sm:text-7xl xl:text-8xl">{story.couple}</h1>
-          <p className="border-t border-[#dfc798]/40 pt-6 font-mono text-xs uppercase tracking-widest">
-            {story.tag} · {story.count} frames{film && ` · Film ${film.duration}`}
-          </p>
+        <a href="#story" className="scroll-note">Scroll</a>
+      </section>
+      <section id="story" className="project-summary">
+        <div>
+          <Link href="/portfolio" className="caption">← All projects</Link>
+          <h2>{story.couple}</h2>
+        </div>
+        <div>
+          <p>{story.excerpt}</p>
+          <a href="#photographs" className="outline-link">View full gallery ↓</a>
         </div>
       </section>
-
-      {/* The Story Intro */}
-      <section className="paper-surface kg-section">
-        <div className="mx-auto max-w-[1300px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-4 space-y-4">
-            <p className="kg-eyebrow">The Story</p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#1e2918] font-light leading-tight">
-              {story.title}
-            </h2>
-            <LotusDivider tone="green" className="max-w-[160px] justify-start pt-2" />
-          </div>
-
-          <div className="lg:col-span-8 space-y-5">
-            <p className="kg-body">{story.excerpt}</p>
-            {film && (
-              <a href="#project-film" className="kg-who-link">Watch the film ↓</a>
-            )}
-          </div>
-        </div>
-
+      {film && <div id="project-film" className="mx-[4vw] mb-12"><FilmPlayer film={film} /></div>}
+      <section id="photographs" aria-label="Photographs">
         <ProjectAlbum name={story.couple} photos={storyPhotos} />
-
-        {film && (
-          <div id="project-film" className="mx-auto mt-16 max-w-[1200px] scroll-mt-24">
-            <h2 className="mb-6 font-serif text-4xl">{film.category} · {film.duration}</h2>
-            <video controls playsInline preload="none" poster={film.poster} src={film.src}
-              aria-label={film.title} className="mx-auto max-h-[80svh] w-full bg-black" />
-          </div>
-        )}
       </section>
-
-      {/* Next Story Banner */}
-      <section className="moss-surface kg-section text-center">
-        <div className="mx-auto max-w-3xl space-y-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#dfc798]">
-            Next Story
-          </p>
-          <h2 className="font-serif text-4xl sm:text-6xl font-light text-[#f1ebd8]">
-            {nextStory.couple}
-          </h2>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#f1ebd8]/70">
-            {nextStory.tag}
-          </p>
-          <div className="pt-3 flex flex-wrap items-center justify-center gap-4">
-            <Link href={`/weddings/${nextStory.slug}`} className="kg-glass-btn">
-              <span>View the story</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="kg-btn border-[#dfc798]/45 text-[#dfc798]"
-            >
-              <span>Connect with us</span>
-            </Link>
-          </div>
+      <section className="next-story">
+        <Image src={nextStory.coverImage} alt="" fill className="object-cover" sizes="100vw"
+          style={{objectPosition: nextStory.heroPosition}} />
+        <div className="relative">
+          <p className="caption">Next story</p>
+          <h2>{nextStory.couple}</h2>
+          <Link href={`/weddings/${nextStory.slug}`} className="outline-link">View the story</Link>
+          <a href="#enquire" className="outline-link">Enquire</a>
         </div>
       </section>
     </>

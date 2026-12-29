@@ -2,153 +2,51 @@
 
 import Lenis from "lenis";
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { InstagramIcon } from "@/components/InstagramIcon";
-import { BrandLogo } from "@/components/BrandLogo";
-import { LotusDivider } from "@/components/LotusDivider";
-import { STUDIO_CONTACT } from "@/data/portfolio";
+import { usePathname } from "next/navigation";
+import { STUDIO_CONTACT as studio } from "@/data/portfolio";
 
 export function Footer() {
-  const scrollToTop = () => {
+  const contact = usePathname() === "/contact";
+
+  function scrollToTop() {
     const lenis = Lenis.get(document.documentElement);
     if (lenis) lenis.scrollTo(0);
     else window.scrollTo(0, 0);
-  };
+  }
 
   return (
-    <footer className="moss-surface border-t border-[#dfc798]/20 text-[#f1ebd8]">
-      <div className="mx-auto max-w-[1500px] px-6 sm:px-12 pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#dfc798]/20">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-5">
-            <div className="flex items-center gap-4">
-              <BrandLogo className="h-12 sm:h-14" />
-              <BrandLogo variant="wordmark" tone="gold" className="h-7 sm:h-9" />
-            </div>
-            <p className="font-serif text-2xl sm:text-3xl italic text-[#f1ebd8]/90">
-              Let&apos;s tell your story.
-            </p>
-            <p className="text-sm text-[#f1ebd8]/70 leading-relaxed max-w-sm">
-              {STUDIO_CONTACT.tagline}. Bespoke wedding photography and films
-              crafted with quiet grace and emotional depth across India and
-              worldwide.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="kg-btn border-[#dfc798]/55 text-[#dfc798]"
-              >
-                <span>Check your date</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Navigation Links Column */}
-          <div className="md:col-span-3 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#dfc798]/70">
-              Navigate
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/weddings", label: "Featured Stories" },
-                { href: "/films", label: "Films" },
-                { href: "/portfolio", label: "Gallery" },
-                { href: "/about", label: "About" },
-                { href: "/careers", label: "Careers" },
-                { href: "/contact", label: "Contact" },
-              ].map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[#f1ebd8]/80 hover:text-[#dfc798] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact & Social Column (from business card) */}
-          <div className="md:col-span-4 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#dfc798]/70">
-              Connect With Us
-            </p>
-            <div className="space-y-3 text-sm text-[#f1ebd8]/85">
-              <a
-                href={`mailto:${STUDIO_CONTACT.email}`}
-                className="flex items-center gap-3 hover:text-[#dfc798] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#dfc798] shrink-0" />
-                <span>{STUDIO_CONTACT.email}</span>
-              </a>
-              <a
-                href={`tel:${STUDIO_CONTACT.phoneRaw}`}
-                className="flex items-center gap-3 hover:text-[#dfc798] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#dfc798] shrink-0" />
-                <span>{STUDIO_CONTACT.phoneDisplay}</span>
-              </a>
-              <a
-                href={STUDIO_CONTACT.whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 hover:text-[#dfc798] transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 text-[#dfc798] shrink-0" />
-                <span>WhatsApp Studio</span>
-              </a>
-              <a
-                href={STUDIO_CONTACT.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 hover:text-[#dfc798] transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4 text-[#dfc798] shrink-0" />
-                <span>{STUDIO_CONTACT.instagramHandle}</span>
-              </a>
-              <a
-                href={STUDIO_CONTACT.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 hover:text-[#dfc798] transition-colors"
-              >
-                <MapPin className="w-4 h-4 text-[#dfc798] shrink-0" />
-                <span>Open Studio on Google Maps</span>
-              </a>
-            </div>
-          </div>
+    <footer id="enquire" className="studio-footer">
+      <div className="enquiry-layout">
+        <div>
+          <h2>Let’s tell <em>your story.</em></h2>
+          <a href={`tel:${studio.phoneRaw}`}>{studio.phoneDisplay}</a>
+          <a href={`mailto:${studio.email}`}>{studio.email}</a>
+          <a href={studio.mapsUrl}>Studio location ↗</a>
         </div>
-
-        <LotusDivider tone="gold" className="py-8" />
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f1ebd8]/65">
-          <p>&copy; {new Date().getFullYear()} Enamored Tales Photo &amp; Films.</p>
-
-          <div className="flex items-center gap-6">
-            <Link
-              href="/privacy"
-              className="hover:text-[#dfc798] transition-colors"
-            >
-              Privacy policy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-[#dfc798] transition-colors"
-            >
-              Terms &amp; conditions
-            </Link>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.14em] text-[#dfc798] hover:text-[#f1ebd8] transition-colors cursor-pointer"
-            >
-              <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
+        {contact ? <a className="outline-link" href={studio.whatsappUrl}>Chat on WhatsApp ↗</a> :
+          <form onSubmit={event => {
+            event.preventDefault();
+            const fields = new FormData(event.currentTarget);
+            const lines = Array.from(fields.entries()).filter(([, value]) => value)
+              .map(([key, value]) => key + ": " + value);
+            window.open(studio.whatsappUrl + "?text=" + encodeURIComponent(["Hello Enamored Tales!", ...lines].join("\n")), "_blank", "noopener,noreferrer");
+          }}>
+            <label className="col-span-full">Your names<input name="Names" placeholder="First name or both your names" required /></label>
+            <label>Celebration<select name="Celebration">{["Wedding", "Engagement", "Pre-wedding", "Portraits", "Maternity", "Baby shower"].map(tag => <option key={tag}>{tag}</option>)}</select></label>
+            <label>Coverage<select name="Coverage"><option>Photography and film</option><option>Photography</option><option>Film</option></select></label>
+            <label>Event date<input name="Date" type="date" /></label>
+            <label>Location<input name="Location" placeholder="City or venue" /></label>
+            <details className="col-span-full"><summary>Add a note or extra dates</summary><textarea name="Note" aria-label="Note or extra dates" /></details>
+            <button className="col-span-full caption" type="submit">Continue to WhatsApp ↗</button>
+            <small className="col-span-full">Review your message in WhatsApp before sending.</small>
+          </form>}
+      </div>
+      <div className="foot-links caption">
+        <Link href="/">Enamored Tales</Link>
+        <a href={studio.instagramUrl}>Instagram ↗</a>
+        <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
+        <button onClick={scrollToTop}>Back to top ↑</button>
       </div>
     </footer>
   );

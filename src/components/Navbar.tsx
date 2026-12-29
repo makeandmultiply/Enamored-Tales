@@ -78,6 +78,22 @@ export function Navbar() {
 
   return (
     <>
+      {["/films", "/about"].includes(pathname) && (
+        <header className="studio-bar">
+          <Link href="/"><BrandLogo className="h-12 sm:h-16" /></Link>
+          <nav aria-label="Main navigation">
+            {OVERLAY_LINKS.slice(1, 5).map(link => (
+              <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>
+                {link.href === "/weddings" ? "Stories" : link.label}
+              </Link>
+            ))}
+          </nav>
+          <a href="#enquire" className="outline-link">Enquire ↗</a>
+        </header>
+      )}
+      {(pathname === "/portfolio" || pathname.startsWith("/weddings")) && (
+        <Link className="opening-mark page-mark" href="/"><BrandLogo className="h-12 sm:h-16" /></Link>
+      )}
       {pathname === "/" && (
         <header className="opening-mark" aria-hidden="true">
           <BrandLogo className="h-10 sm:h-12" />
