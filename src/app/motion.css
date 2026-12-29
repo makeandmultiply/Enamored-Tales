@@ -168,7 +168,7 @@
   left: clamp(1.5rem, 4vw, 3rem);
   z-index: 40;
   pointer-events: none;
-  mix-blend-mode: difference;
+  filter: drop-shadow(0 1px 3px rgb(20 28 16 / 70%));
   transition: translate 600ms var(--ease-out-expo), opacity 400ms ease;
 }
 
@@ -178,11 +178,21 @@ body:has(.home-stage[data-revealed]) .opening-mark {
 }
 
 .menu-trigger {
-  mix-blend-mode: difference;
+  filter: drop-shadow(0 1px 2px rgb(20 28 16 / 70%));
+}
+
+.menu-trigger > span {
+  box-shadow: 0 0 0 1px rgb(20 28 16 / 45%);
+}
+
+/* Keep the film on its own layer during the reveal and pinned scroll. */
+.home-hero video {
+  transform: translateZ(0);
 }
 
 .hero-wash,
 .hero-copy {
+  top: auto;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -190,19 +200,21 @@ body:has(.home-stage[data-revealed]) .opening-mark {
 }
 
 .hero-wash {
-  background: linear-gradient(165deg, rgb(76 98 68 / 12%), rgb(76 98 68 / 32%) 52%, rgb(30 41 24 / 15%));
+  background: linear-gradient(180deg, rgb(76 98 68 / 8%), rgb(76 98 68 / 16%) 42%, rgb(30 41 24 / 34%) 82%, rgb(30 41 24 / 22%));
   transition: opacity 650ms ease;
 }
 
 .hero-copy {
+  will-change: transform, opacity;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
   padding: 1.5rem;
+  padding-bottom: clamp(2.5rem, 11svh, 8rem);
   text-shadow: 0 2px 14px rgb(20 28 16 / 65%), 0 1px 3px rgb(20 28 16 / 45%);
-  translate: 0 65%;
+  translate: 0 100%;
   transition: translate 850ms var(--ease-out-expo), opacity 500ms ease;
 }
 

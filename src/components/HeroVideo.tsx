@@ -3,6 +3,8 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+const portraitScreen = "(max-aspect-ratio: 3/4)";
+
 export function HeroVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const enabled = useRef(false);
@@ -10,6 +12,9 @@ export function HeroVideo() {
 
   useEffect(() => {
     const player = video.current!;
+    if (window.matchMedia(portraitScreen).matches) {
+      player.poster = "/images/hero-mobile.jpg";
+    }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     enabled.current = !motion.matches;
     let visible = false;
@@ -50,12 +55,15 @@ export function HeroVideo() {
         playsInline
         aria-hidden="true"
         preload="none"
-        poster="/images/hero-film.jpg"
-        src="/videos/hero.mp4"
+        poster="/images/hero-film.jpg?v=2"
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="absolute inset-0 h-full w-full object-cover"
-      />
+      >
+        <source media={portraitScreen} src="/videos/hero-mobile.mp4" type="video/mp4" />
+        <source media="(max-width: 1440px)" src="/videos/hero-compact.mp4" type="video/mp4" />
+        <source src="/videos/hero.mp4?v=2" type="video/mp4" />
+      </video>
       <button
         type="button"
         onClick={() => {
