@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  /* Business card forest-green & antique-gold palette + Kissago paper rhythm */
+  --paper: #f1ebd8;
+  --cream: #ebedd1;
+  --cream-light: #f6f2e4;
+  --green-deep: #1e2918;
+  --green-dark: #141c10;
+  --green-medium: #2d3d25;
+  --green-warm: #4c6244;
+  --green-soft: #7f9177;
+  --gold: #dfc798;
+  --gold-muted: #b79c6b;
+  --lotus: #d4938b;
+
+  --bg: var(--paper);
+  --accent: var(--green-deep);
+  --accent-ink: var(--green-dark);
+  --rule: rgba(30, 41, 24, 0.16);
+  --rule-dark: rgba(223, 199, 152, 0.22);
+  --over-glass: rgba(20, 28, 16, 0.62);
+  --over-glass-hover: rgba(20, 28, 16, 0.84);
+  --over-ink: #f1ebd8;
+
+  --ls-display: -0.01em;
+  --ls-snug: 0.03em;
+  --ls-label: 0.12em;
+  --ls-wide: 0.18em;
+  --ls-widest: 0.24em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --section-y: clamp(4.5rem, 8.5vw, 8.5rem);
+  --section-x: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-courier), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--green-deep);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--green-deep);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.lotus-drift {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 780ms ease-out;
+}
+
+.lotus-drift[data-moving] {
+  opacity: 0.8;
+  transition-duration: 150ms;
+}
+
+.lotus-petal {
+  position: absolute;
+  top: 0;
+  height: auto;
+  filter: drop-shadow(1px 3px 3px rgb(67 31 30 / 14%));
+}
+
+@media (max-width: 640px) {
+  .lotus-petal {
+    max-width: 22px;
+  }
+
+  .lotus-petal:nth-of-type(n + 6) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .lotus-drift {
+    display: none;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--green-dark);
+}
+
+/* Subtle handmade paper grain for light sections */
+.paper-surface {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(30, 41, 24, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(183, 156, 107, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Deep textured forest moss surface inspired by business card */
+.moss-surface {
+  background-color: var(--green-deep);
+  background-image: radial-gradient(
+      ellipse at 85% 15%,
+      rgba(212, 147, 139, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 15% 85%,
+      rgba(223, 199, 152, 0.08),
+      transparent 50%
+    );
+  color: var(--paper);
+}
+
+/* Typography helpers matching kissago.in */
+.kg-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.kg-heading {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: var(--ls-display);
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.kg-heading em {
+  font-style: italic;
+}
+
+.kg-body {
+  font-family: var(--font-body);
+  opacity: 0.84;
+  max-width: 48ch;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+}
+
+.kg-section {
+  padding: var(--section-y) var(--section-x);
+}
+
+.kg-section-head {
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+  padding-bottom: 2rem;
+}
+
+.kg-section-dark .kg-section-head {
+  border-bottom-color: var(--rule-dark);
+}
+
+/* Editorial Buttons & Links */
+.kg-btn {
+  height: 3.2rem;
+  font-family: var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.35rem;
+  border: 1px solid currentColor;
+  transition: background-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kg-btn:hover {
+  background-color: var(--green-deep);
+  color: var(--paper);
+  border-color: var(--green-deep);
+}
+
+.kg-section-dark .kg-btn:hover,
+.moss-surface .kg-btn:hover {
+  background-color: var(--gold);
+  color: var(--green-dark);
+  border-color: var(--gold);
+}
+
+.kg-glass-btn {
+  height: 3.2rem;
+  font-family: var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  background-color: var(--over-glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--over-ink);
+  border: 1px solid rgba(223, 199, 152, 0.32);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.4rem;
+  transition: background-color 0.35s var(--ease-out-expo),
+    border-color 0.35s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kg-glass-btn:hover {
+  background-color: var(--over-glass-hover);
+  border-color: var(--gold);
+}
+
+.kg-who-link {
+  font-family: var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: inherit;
+  box-shadow: inset 0 -1px 0 rgba(30, 41, 24, 0.28);
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 0.35rem;
+  font-size: 0.74rem;
+  display: inline-flex;
+  text-decoration: none;
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kg-who-link:hover {
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+.kg-who-link svg {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.kg-who-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Inner Page Hero */
+.inner-hero {
+  background-color: var(--green-dark);
+  align-items: flex-end;
+  width: 100%;
+  min-height: 82svh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.inner-hero-overlay {
+  z-index: 1;
+  background: linear-gradient(
+    165deg,
+    rgba(20, 28, 16, 0.35) 0%,
+    rgba(20, 28, 16, 0.62) 55%,
+    rgba(20, 28, 16, 0.92) 100%
+  );
+  position: absolute;
+  inset: 0;
+}
+
+.inner-hero-title {
+  font-family: var(--font-display);
+  color: var(--paper);
+  letter-spacing: var(--ls-snug);
+  text-transform: uppercase;
+  font-size: clamp(3rem, 8.2vw, 8.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+}
+
+/* Preloader */
+@keyframes preloaderIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-preloader-in {
+  animation: 0.7s var(--ease-out-expo) forwards preloaderIn;
+}
+
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    transform-origin: top;
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+.scroll-cue-line {
+  animation: 2.2s ease-in-out infinite scrollCue;
+}
