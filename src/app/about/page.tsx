@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { LotusDivider } from "@/components/LotusDivider";
 import { ABOUT_PILLARS, STUDIO_CONTACT } from "@/data/portfolio";
 
@@ -43,7 +44,10 @@ export default function AboutPage() {
       <section className="paper-surface kg-section">
         <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="kg-eyebrow">Story of Enamored Tales</p>
+            <div className="flex items-center gap-4">
+              <BrandLogo tone="green" className="h-10 sm:h-12" />
+              <p className="kg-eyebrow">Story of Enamored Tales</p>
+            </div>
             <h2 className="kg-heading text-[#1e2918]">
               Born from friendship, light, and{" "}
               <em>a love for honest stories.</em>

@@ -5,6 +5,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { FeaturedStoriesCarousel } from "@/components/FeaturedStoriesCarousel";
 import { FilmsShowcase } from "@/components/FilmsShowcase";
 import { HomeFolioWall } from "@/components/HomeFolioWall";
+import { BrandLogo } from "@/components/BrandLogo";
 import { LotusDivider } from "@/components/LotusDivider";
 import { SCRIPT_SIGNATURES, STUDIO_CONTACT } from "@/data/portfolio";
 
@@ -111,7 +112,10 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-7 space-y-6 max-w-2xl">
-            <p className="kg-eyebrow">About the Studio</p>
+            <div className="flex items-center gap-4">
+              <BrandLogo tone="green" className="h-10 sm:h-12" />
+              <p className="kg-eyebrow">About the Studio</p>
+            </div>
             <h2 className="kg-heading text-[#1e2918]">
               The People Behind <em>the Stories.</em>
             </h2>

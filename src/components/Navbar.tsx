@@ -123,18 +123,18 @@ export function Navbar() {
           >
             <BrandLogo
               variant="monogram"
-              tone={useDarkText ? "green" : "gold"}
-              className="h-8 sm:h-9 transition-opacity group-hover:opacity-80"
+              tone={useDarkText ? "green" : "white"}
+              className="h-10 sm:h-11 transition-opacity group-hover:opacity-80"
             />
             <span
-              className={`hidden sm:inline-block h-6 w-px ${
+              className={`hidden sm:inline-block lg:hidden xl:inline-block h-6 w-px ${
                 useDarkText ? "bg-[#1e2918]/20" : "bg-[#dfc798]/35"
               }`}
             />
             <BrandLogo
               variant="wordmark"
               tone={useDarkText ? "green" : "paper"}
-              className="hidden sm:inline-block h-7 md:h-8 transition-opacity group-hover:opacity-80"
+              className="hidden sm:inline-block lg:hidden xl:inline-block h-7 md:h-8 transition-opacity group-hover:opacity-80"
             />
           </Link>
 
@@ -220,7 +220,8 @@ export function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-3"
           >
-            <BrandLogo variant="wordmark" tone="gold" className="h-8 sm:h-10" />
+            <BrandLogo className="h-10 sm:h-14" />
+            <BrandLogo variant="wordmark" tone="gold" className="h-6 sm:h-9" />
           </Link>
 
           <div className="flex items-center gap-4">

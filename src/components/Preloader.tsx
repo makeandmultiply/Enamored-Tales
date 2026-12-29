@@ -40,7 +40,7 @@ export function Preloader() {
       }`}
     >
       <div className="animate-preloader-in flex flex-col items-center gap-7 max-w-xs w-full text-center">
-        <BrandLogo variant="monogram" tone="gold" className="h-20 sm:h-24" />
+        <BrandLogo className="h-24 sm:h-28" />
         <LotusDivider tone="gold" className="w-44" />
         <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#dfc798]/85">
           Enamored Tales &bull; Photo &amp; Films

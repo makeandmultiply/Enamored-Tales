@@ -22,8 +22,8 @@ export function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-4">
-              <BrandLogo variant="monogram" tone="gold" className="h-12" />
-              <BrandLogo variant="wordmark" tone="gold" className="h-9" />
+              <BrandLogo className="h-12 sm:h-14" />
+              <BrandLogo variant="wordmark" tone="gold" className="h-7 sm:h-9" />
             </div>
             <p className="font-serif text-2xl sm:text-3xl italic text-[#f1ebd8]/90">
               Let&apos;s tell your story.

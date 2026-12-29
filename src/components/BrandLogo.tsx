@@ -1,18 +1,19 @@
 interface BrandLogoProps {
   variant?: "wordmark" | "monogram";
-  tone?: "paper" | "gold" | "green";
+  tone?: "white" | "paper" | "gold" | "green";
   className?: string;
 }
 
 const TONE_MAP = {
+  white: "#fff",
   paper: "#f1ebd8",
   gold: "#dfc798",
   green: "#1e2918",
 };
 
 export function BrandLogo({
-  variant = "wordmark",
-  tone = "paper",
+  variant = "monogram",
+  tone = "white",
   className = "",
 }: BrandLogoProps) {
   const isWordmark = variant === "wordmark";
@@ -39,7 +40,7 @@ export function BrandLogo({
         maskSize: "contain",
         WebkitMaskPosition: "center left",
         maskPosition: "center left",
-        aspectRatio: isWordmark ? "2000 / 439" : "2000 / 1148",
+        aspectRatio: isWordmark ? "2000 / 439" : "8192 / 4705",
       }}
     />
   );
