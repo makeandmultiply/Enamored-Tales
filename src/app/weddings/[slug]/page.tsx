@@ -50,7 +50,8 @@ export default async function WeddingDetailPage({
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[50%_32%]"
+          className="object-cover"
+          style={{ objectPosition: story.coverPosition ?? "50% 32%" }}
         />
         <div className="inner-hero-overlay" />
 

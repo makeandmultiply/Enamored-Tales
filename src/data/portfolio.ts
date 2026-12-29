@@ -42,10 +42,47 @@ interface Project {
   title: string;
   excerpt: string;
   frames: [keyof typeof frameSizes, string][];
+  coverPosition?: string;
   film?: string;
 }
 
 const projects: Project[] = [
+  {
+    slug: "kalyani-akshay",
+    coverPosition: "50% 23%",
+    couple: "Kalyani & Akshay",
+    tag: "Engagements",
+    title: "A ring among the flowers",
+    excerpt: "Kalyani and Akshay begin under the trees, in coral and white. At the celebration, Kalyani wears emerald green. Against a wall of white flowers, Akshay takes her hand and gets down on one knee.",
+    frames: [
+      ["kalyani-akshay-1", "Kalyani and Akshay in warm light against white flowers"],
+      ["kalyani-akshay-2", "Black-and-white portrait of the couple laughing under a tree"],
+      ["kalyani-akshay-3", "Kalyani in coral walking beside Akshay on a shaded path"],
+      ["kalyani-akshay-4", "Two rings beneath a gold Just Engaged sign"],
+      ["kalyani-akshay-5", "Kalyani in an emerald sari and layered gold necklaces"],
+      ["kalyani-akshay-6", "Akshay on one knee in front of Kalyani"],
+      ["kalyani-akshay-7", "The couple smiling at each other as they show their rings"],
+      ["kalyani-akshay-8", "Kalyani and Akshay cutting a cake together"],
+    ],
+  },
+  {
+    slug: "civil-wedding",
+    coverPosition: "50% 62%",
+    couple: "A Civil Wedding",
+    tag: "Weddings",
+    title: "Beneath the banyan",
+    excerpt: "The bride’s red sari stands out against the whitewashed trunk of a banyan. From the shade of the tree, the couple make their way up the steps. Later, with garlands around their necks, they turn towards each other and smile.",
+    frames: [
+      ["civil-wedding-1", "The couple sitting beneath the hanging roots of a banyan tree"],
+      ["civil-wedding-2", "The bride in a red sari smiling up at the groom"],
+      ["civil-wedding-3", "The bride looking over her shoulder in black and white"],
+      ["civil-wedding-4", "A close view of the couple’s hands and the bride’s bangles"],
+      ["civil-wedding-5", "The couple climbing the steps hand in hand"],
+      ["civil-wedding-6", "The groom placing a flower garland around the bride’s neck"],
+      ["civil-wedding-7", "Newlyweds wearing red and white garlands"],
+      ["civil-wedding-8", "The groom leading the bride in a twirl outside the building"],
+    ],
+  },
   {
     slug: "pranali-vivek-pre-wedding", couple: "Pranali & Vivek", tag: "Pre-wedding", film: "pre",
     title: "Along the water",
