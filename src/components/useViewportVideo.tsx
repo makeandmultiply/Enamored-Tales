@@ -16,11 +16,12 @@ export function useViewportVideo() {
   useEffect(() => {
     const video = ref.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const slide = video.closest("li");
     let visible = false;
 
     function sync() {
       const covered = !video.closest("dialog") && document.querySelector("dialog[open]");
-      if (!visible || document.hidden || covered) {
+      if (!visible || slide?.inert || document.hidden || covered) {
         video.pause();
         video.muted = true;
       } else if (!motion.matches) {
@@ -42,11 +43,14 @@ export function useViewportVideo() {
       sync();
     }, { threshold: 0.2 });
     observer.observe(video);
+    const selection = new MutationObserver(sync);
+    if (slide) selection.observe(slide, { attributeFilter: ["inert"] });
     motion.addEventListener("change", onPreferenceChange);
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("toggle", onDialog, true);
     return () => {
       observer.disconnect();
+      selection.disconnect();
       motion.removeEventListener("change", onPreferenceChange);
       document.removeEventListener("visibilitychange", sync);
       document.removeEventListener("toggle", onDialog, true);

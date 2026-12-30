@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FilmReel } from "./FilmReel";
 import { FilmPlayer } from "./FilmPlayer";
 import { X } from "lucide-react";
 import { useRef, useState } from "react";
@@ -30,16 +31,10 @@ export function FilmsShowcase({ archive = false }: { archive?: boolean }) {
 
   return (
     <>
-      <ul className="film-reel">
-        {WEDDING_FILMS.map(film => (
-          <li key={film.slug}>
-            <FilmPlayer film={film} expand={() => {
-              setActive(film);
-              dialog.current?.showModal();
-            }} />
-          </li>
-        ))}
-      </ul>
+      <FilmReel expand={film => {
+        setActive(film);
+        dialog.current?.showModal();
+      }} />
       <dialog
         ref={dialog}
         aria-label={active?.title}

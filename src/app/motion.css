@@ -8,14 +8,16 @@
   to { clip-path: inset(-12% -5%); }
 }
 
-@keyframes story-frame {
-  from { opacity: 0.25; clip-path: inset(8% 5% 16%); }
-  to { clip-path: inset(0); }
+@keyframes photo-slide {
+  0% { translate:0 min(11svh, 24%); opacity:.18; }
+  22%, 78% { translate:0 0; opacity:1; }
+  100% { translate:0 max(-11svh, -24%); opacity:.18; }
 }
 
-@keyframes story-focus {
-  from { scale: 1.09; }
-  to { scale: 1; }
+@keyframes film-slide {
+  0% { translate:var(--travel, 16%) 5svh; opacity:.2; }
+  24%, 76% { translate:0 0; opacity:1; }
+  100% { translate:calc(-1 * var(--travel, 16%)) -5svh; opacity:.2; }
 }
 
 @keyframes story-rule {
@@ -45,7 +47,7 @@
        before reaching the reading area. No script or hydration is required. */
 
     :where(main, footer) :where(h1, h2, h3, h4, p, li, label, button, a, [role="img"], [data-reveal]):not(:where(
-      dialog *, [role="dialog"] *, .home-hero *, figure *, li *, button *, a *, p *, h2 *, h3 *,
+      dialog *, [role="dialog"] *, .home-hero *, .film-player *, .reel-stage *, figure *, li *, button *, a *, p *, h2 *, h3 *,
       :has(img), :has(video), video + button, :focus-within
     )) {
       animation: story-rise auto cubic-bezier(.18,.65,.32,1) backwards;
@@ -58,29 +60,19 @@
       animation-range-end: cover 26svh;
     }
 
-    /* Frame the whole tile so hover zoom and captions stay aligned. */
-    main :where(figure, a:has(> img), button:has(> img), div:has(> img), li:has(video, img), #project-film video):not(
-      dialog *, [role="dialog"] *, figure *, li *, button *, :focus-within
-    ) {
-      view-timeline-name: --frame;
-      animation: story-frame auto cubic-bezier(.28,.4,.32,1) backwards;
-      animation-timeline: --frame;
-      animation-range: cover 0% cover 32svh;
+    /* Separate the photo timeline from hover transforms and viewer controls. */
+    main :is(.photo-mosaic > a, .photo-mosaic > button, .story-grid figure,
+      .gallery-doors a, .studio-note > img, .studio-portrait figure,
+      .feature-stage > img, .next-story > img, .overflow-hidden > img):not(dialog *, :focus-within) {
+      animation: photo-slide auto linear both;
+      animation-timeline: view();
     }
 
-    main :is(figure, a, button, div, li):nth-child(3n + 2):has(> img, > button img) {
-      animation-range-start: cover 4svh;
-    }
-
-    main :is(figure, a, button, div, li):nth-child(3n):has(> img, > button img) {
-      animation-range-start: cover 8svh;
-    }
-
-    main :is(figure, a, button, div) > img.object-cover:not(dialog *, [role="dialog"] *),
-    main li > button > span > img.object-cover {
-      animation: story-focus auto linear both;
-      animation-timeline: --frame;
-      animation-range: cover 0% cover 85%;
+    main .film-list article:nth-child(even) { --travel:-16%; }
+    main :is(.film-list, #project-film) .film-player:not(:focus-within),
+    main .reel-stage:not([data-loop]) li {
+      animation: film-slide auto linear both;
+      animation-timeline: view();
     }
 
     .lotus-divider {

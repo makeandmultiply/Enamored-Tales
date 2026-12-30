@@ -225,3 +225,35 @@ dialog .film-player video { max-height:calc(90dvh - 9rem); }
   .enquiry-layout :is(input,select,textarea) { font-size:16px; }
   .foot-links { justify-content:center; }
 }
+
+/* The unpinned grid remains available with reduced motion or without JS. */
+.reel-navigation { display:none; }
+.reel-stage[data-loop] {
+  --reel-width: min(80vw, 112svh);
+  --reel-height: calc(var(--reel-width) * .625);
+  height:calc(var(--reel-height) + 5rem + var(--films) * 58svh);
+}
+[data-loop] .reel-pin {
+  position:sticky;
+  top:calc(50svh - var(--reel-height) / 2 - 2.5rem);
+  overflow:clip;
+}
+[data-loop] .film-reel {
+  position:relative; display:block; width:var(--reel-width);
+  height:var(--reel-height); margin:auto; padding:0;
+}
+[data-loop] .film-reel li {
+  position:absolute; inset:0; transition:opacity .4s;
+}
+[data-loop] .film-reel li[inert] { opacity:.42; }
+[data-loop] .reel-navigation {
+  display:flex; align-items:center; justify-content:center; gap:1.4rem; height:5rem;
+}
+.reel-navigation button {
+  display:grid; place-items:center; width:44px; height:44px;
+  border:1px solid var(--gold-muted); border-radius:50%;
+}
+.reel-navigation button:hover { background:var(--gold); color:var(--green-dark); }
+@media(max-width:720px) {
+  .reel-stage[data-loop] { --reel-width:min(90vw,112svh); }
+}
