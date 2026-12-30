@@ -28,7 +28,7 @@ em, .italic { font-family: var(--font-cormorant), Georgia, serif; font-style: it
   color: var(--green-deep); background: var(--paper);
 }
 button, summary { cursor: pointer; }
-.page-mark { position: absolute; pointer-events: auto; }
+.studio-bar .opening-mark { position: static; }
 .studio-bar {
   display: flex; align-items: center; justify-content: space-between;
   padding: 2vw 10vw 2vw 5vw; color: var(--paper); background: var(--green-deep);
@@ -36,10 +36,14 @@ button, summary { cursor: pointer; }
 .studio-bar nav { display: flex; gap: 3vw; }
 .studio-bar nav :is([aria-current],a:hover) { border-bottom: 1px solid; }
 .studio-bar .outline-link { border-radius: 5em; border-color: var(--gold-muted); }
-.hero-copy { justify-content: center; padding: 5vw; }
-.hero-copy h1 { font-size: clamp(3.6rem,7.8vw,10rem); }
-.hero-copy em, .studio-footer em { display: block; }
-.hero-copy p { margin-top: 2.1rem; letter-spacing: .19em; }
+.hero-copy h1 { font-size: min(7.4vw, 16svh, 10rem); white-space: nowrap; }
+.studio-footer em { display: block; }
+.hero-copy p { margin-top: clamp(.9rem, 3svh, 2.1rem); letter-spacing: .19em; }
+@media (max-width: 720px) {
+  .hero-copy h1 { font-size: min(14vw, 12svh); }
+  .hero-copy em { display: block; }
+  .hero-copy p { max-width: 28ch; text-wrap: balance; }
+}
 .studio-intro { padding: 7vw 5vw; text-align: center; }
 .studio-intro h2 { margin-bottom: 2rem; font-size: clamp(2.4rem,4.45vw,6rem); font-weight: 500; }
 .studio-intro h2 span {

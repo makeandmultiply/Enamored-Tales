@@ -1,11 +1,11 @@
 interface BrandLogoProps {
   variant?: "wordmark" | "monogram";
-  tone?: "white" | "paper" | "gold" | "green";
+  tone?: "inherit" | "paper" | "gold" | "green";
   className?: string;
 }
 
 const TONE_MAP = {
-  white: "#fff",
+  inherit: "currentColor",
   paper: "#f1ebd8",
   gold: "#dfc798",
   green: "#1e2918",
@@ -13,7 +13,7 @@ const TONE_MAP = {
 
 export function BrandLogo({
   variant = "monogram",
-  tone = "white",
+  tone = "paper",
   className = "",
 }: BrandLogoProps) {
   const isWordmark = variant === "wordmark";

@@ -159,12 +159,22 @@
   top: clamp(1.5rem, 4vw, 2rem);
   left: clamp(1.5rem, 4vw, 3rem);
   z-index: 40;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 3px rgb(20 28 16 / 70%));
-  transition: translate 600ms var(--ease-out-expo), opacity 400ms ease;
+  display: flex;
+  color: var(--paper);
+  filter: drop-shadow(0 1px 3px rgb(20 28 16 / 65%));
+  transition: translate 550ms var(--ease-out-expo), opacity 350ms ease, color 180ms ease, visibility 0s;
 }
 
+.opening-mark[data-tone="green"] {
+  color: var(--green-deep);
+  filter: drop-shadow(0 1px 3px rgb(241 235 216 / 60%));
+}
+
+.opening-mark[data-scrolled],
 body:has(.home-stage[data-revealed]) .opening-mark {
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, 550ms;
+  pointer-events: none;
   translate: 0 -180%;
   opacity: 0;
 }
@@ -201,10 +211,9 @@ body:has(.home-stage[data-revealed]) .opening-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   text-align: center;
-  padding: 1.5rem;
-  padding-bottom: clamp(2.5rem, 11svh, 8rem);
+  padding: min(34svh, 38vw) 4vw 0;
   text-shadow: 0 2px 14px rgb(20 28 16 / 65%), 0 1px 3px rgb(20 28 16 / 45%);
   translate: 0 100%;
   transition: translate 850ms var(--ease-out-expo), opacity 500ms ease;
@@ -213,6 +222,10 @@ body:has(.home-stage[data-revealed]) .opening-mark {
 .home-stage[data-revealed] :is(.hero-copy, .hero-wash) {
   opacity: 1;
   translate: 0 0;
+}
+
+@media (max-width: 720px) {
+  .hero-copy { padding-top: 27svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
