@@ -136,8 +136,9 @@
 
 /* Reserve the opening scroll for the reveal before the next section overlaps. */
 .home-stage {
+  --intro-distance: 100px;
   --reveal: 0;
-  height: calc(200dvh + 160px);
+  height: calc(200dvh + var(--intro-distance));
   margin-bottom: -100dvh;
   isolation: isolate;
 }
