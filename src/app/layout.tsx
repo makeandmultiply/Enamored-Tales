@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -49,6 +50,23 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" />
       </head>
       <body className="min-h-screen flex flex-col paper-surface text-[#1e2918]">
+        <Script id="photo-interactions" strategy="beforeInteractive">
+          {`
+            (() => {
+              // Delegate so newly opened viewers and client-side routes are covered.
+              function preventSave(event) {
+                const target = event.target;
+                if (!(target instanceof Element)) return;
+                if (target.closest('img, video[poster], [role="img"], a:has(img), button:has(img)') ||
+                    target.matches('.studio-footer')) {
+                  event.preventDefault();
+                }
+              }
+              document.addEventListener('contextmenu', preventSave, true);
+              document.addEventListener('dragstart', preventSave, true);
+            })();
+          `}
+        </Script>
         <Preloader />
         <LotusScroll />
         <Navbar />

@@ -47,6 +47,14 @@
   box-sizing: border-box;
 }
 
+/* Suppress native image callouts while preserving taps, scrolling and zoom. */
+img, video[poster], [role="img"], a:has(img), button:has(img) {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 html {
   background-color: var(--paper);
   color: var(--green-deep);
