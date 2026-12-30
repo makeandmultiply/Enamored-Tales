@@ -134,9 +134,10 @@
   }
 }
 
-/* One extra viewport keeps the film pinned until the studio covers it. */
+/* Reserve the opening scroll for the reveal before the next section overlaps. */
 .home-stage {
-  height: 200dvh;
+  --reveal: 0;
+  height: calc(200dvh + 160px);
   margin-bottom: -100dvh;
   isolation: isolate;
 }
@@ -170,8 +171,7 @@
   filter: drop-shadow(0 1px 3px rgb(241 235 216 / 60%));
 }
 
-.opening-mark[data-scrolled],
-body:has(.home-stage[data-revealed]) .opening-mark {
+.opening-mark[data-scrolled] {
   visibility: hidden;
   transition-delay: 0s, 0s, 0s, 550ms;
   pointer-events: none;
@@ -194,20 +194,27 @@ body:has(.home-stage[data-revealed]) .opening-mark {
 
 .hero-wash,
 .hero-copy {
-  top: auto;
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0;
 }
 
 .hero-wash {
-  background: linear-gradient(180deg, rgb(76 98 68 / 8%), rgb(76 98 68 / 16%) 42%, rgb(30 41 24 / 34%) 82%, rgb(30 41 24 / 22%));
-  transition: opacity 650ms ease;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(127 145 119 / 28%) 21%,
+    rgb(76 98 68 / 49%) 49%,
+    rgb(45 61 37 / 55%) 72%,
+    rgb(76 98 68 / 38%)
+  );
+  opacity: min(1, calc(var(--reveal) * 1.6));
+  transform: translateY(calc(100% - 100% * var(--reveal)));
 }
 
 .hero-copy {
-  will-change: transform, opacity;
+  opacity: var(--reveal);
+  transform: translateY(calc(45% - 45% * var(--reveal)));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -215,13 +222,6 @@ body:has(.home-stage[data-revealed]) .opening-mark {
   text-align: center;
   padding: min(34svh, 38vw) 4vw 0;
   text-shadow: 0 2px 14px rgb(20 28 16 / 65%), 0 1px 3px rgb(20 28 16 / 45%);
-  translate: 0 100%;
-  transition: translate 850ms var(--ease-out-expo), opacity 500ms ease;
-}
-
-.home-stage[data-revealed] :is(.hero-copy, .hero-wash) {
-  opacity: 1;
-  translate: 0 0;
 }
 
 @media (max-width: 720px) {
@@ -229,11 +229,10 @@ body:has(.home-stage[data-revealed]) .opening-mark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .opening-mark, .hero-wash, .hero-copy {
-    transition: none;
-  }
+  .opening-mark { transition: none; }
+  .hero-wash, .hero-copy { transform: none; }
 }
 
 @media (scripting: none) {
-  .hero-copy, .hero-wash { opacity: 1; translate: none; }
+  .home-stage { --reveal: 1; }
 }

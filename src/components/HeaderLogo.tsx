@@ -47,7 +47,7 @@ export function HeaderLogo({ path }: { path: string }) {
       if (!cover?.isConnected) {
         cover = document.querySelector<Cover>("main .home-hero video, main .story-hero > img, main .gallery-doors a:first-child img");
       }
-      if (!cover || cover.closest("[data-revealed]")) return;
+      if (!cover) return;
       if (cover instanceof HTMLVideoElement && cover.readyState < 2) return;
       const level = brightness(ctx, cover, mark);
       // A small dead band keeps the logo steady during subtle lighting changes.

@@ -309,20 +309,44 @@ html:has(dialog[open]) {
   line-height: 0.95;
 }
 
-/* Preloader */
-@keyframes preloaderIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Present the mark on first paint, even while the app is hydrating. */
+.studio-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: loader-out 1.35s ease-in-out forwards;
 }
 
-.animate-preloader-in {
-  animation: 0.7s var(--ease-out-expo) forwards preloaderIn;
+.studio-loader > div {
+  animation: loader-in .6s var(--ease-out-expo) both;
+}
+
+.loader-rule {
+  height: 1px;
+  width: 12rem;
+  background: var(--gold);
+  transform-origin: left;
+  animation: loader-line .95s ease-in-out both;
+}
+
+@keyframes loader-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes loader-line {
+  from { transform: scaleX(0); }
+}
+
+@keyframes loader-out {
+  0%, 57% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-loader { display: none; }
 }
 
 @keyframes scrollCue {
