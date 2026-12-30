@@ -16,7 +16,6 @@ export default function AboutPage() {
           <Link className="text-link" href="/weddings/pranali-vivek-pre-wedding">View the collection ↗</Link>
         </div>
       </section>
-      <div className="text-center pb-16"><Link className="outline-link" href="/careers">Work with us ↗</Link></div>
     </>
   );
 }

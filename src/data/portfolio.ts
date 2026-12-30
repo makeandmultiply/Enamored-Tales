@@ -10,13 +10,6 @@ export interface WeddingFilm {
   src: string;
 }
 
-export interface CareerRole {
-  num: string;
-  title: string;
-  summary: string;
-  details: string;
-}
-
 export const STUDIO_CONTACT = {
   brand: "Enamored Tales",
   subBrand: "Photo & Films",
@@ -370,41 +363,6 @@ export const ABOUT_PILLARS = [
     description:
       "From hand-woven textiles and heirloom jewelry to subtle shifts in golden-hour light, every frame is composed and color-graded to age like a timeless family print.",
     image: "/projects/5-3.webp",
-  },
-];
-
-export const CAREERS_ROLES: CareerRole[] = [
-  {
-    num: "01",
-    title: "Photographers",
-    summary:
-      "Candid, documentary-minded photographers who can read a room and anticipate emotion before it unfolds.",
-    details:
-      "Comfortable working across multi-day Indian weddings with natural light and minimal direction.",
-  },
-  {
-    num: "02",
-    title: "Cinematographers",
-    summary:
-      "Filmmakers who move quietly with the day and frame emotion, light, and ambient motion with restraint.",
-    details:
-      "Strong eye for handheld intimacy, clean audio capture, and visual continuity.",
-  },
-  {
-    num: "03",
-    title: "Film Editors",
-    summary:
-      "Storytellers who craft narrative wedding films built on pacing, sound design, and genuine feeling rather than templates.",
-    details:
-      "Experience editing teasers and feature-length documentary wedding films.",
-  },
-  {
-    num: "04",
-    title: "Photo Editors & Colorists",
-    summary:
-      "Thoughtful curators with an affinity for warm skin tones, film-inspired contrast, and cohesive gallery sequencing.",
-    details:
-      "Attention to consistency across 1,000+ frame wedding archives.",
   },
 ];
 

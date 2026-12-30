@@ -169,6 +169,7 @@ dialog .film-player video { max-height:calc(90dvh - 9rem); }
 .studio-note img { width:100%; aspect-ratio:5/4; object-fit:cover; }
 .studio-footer {
   background:linear-gradient(rgb(20 28 16 / 89%),rgb(30 41 24 / 94%)),url('/projects/14-1.webp') center 45%/cover;
+  background-color:var(--green-deep);
   color:var(--paper); padding:0 7vw;
 }
 .enquiry-layout { grid-template-columns: 2fr 3fr; gap:6vw; align-items:center; padding:7vw 0; text-align:center; }

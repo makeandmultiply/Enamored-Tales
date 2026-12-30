@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Mail, MapPin, Phone, X } from "lucide-react";
 import { InstagramIcon } from "@/components/InstagramIcon";
 import { HeaderLogo } from "./HeaderLogo";
+import { useHeaderContrast } from "./useHeaderContrast";
 import { BrandLogo } from "@/components/BrandLogo";
 import { STUDIO_CONTACT } from "@/data/portfolio";
 
@@ -42,21 +43,16 @@ const OVERLAY_LINKS = [
     preview: "/projects/8-1.webp",
   },
   {
-    href: "/careers",
-    label: "Careers",
-    num: "06",
-    preview: "/projects/14-0.webp",
-  },
-  {
     href: "/contact",
     label: "Contact",
-    num: "07",
+    num: "06",
     preview: "/images/brand-card.jpg",
   },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const menu = useHeaderContrast<HTMLButtonElement>(pathname, "menu");
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredPreview, setHoveredPreview] = useState(
     OVERLAY_LINKS[0].preview
@@ -95,6 +91,7 @@ export function Navbar() {
         <header><HeaderLogo key={pathname} path={pathname} /></header>
       )}
       <button
+        ref={menu}
         type="button"
         aria-label="Open full navigation menu"
         aria-expanded={menuOpen}
@@ -102,8 +99,8 @@ export function Navbar() {
         onClick={() => setMenuOpen(true)}
         className="menu-trigger fixed right-5 top-5 z-40 grid size-12 cursor-pointer place-content-center gap-2 sm:right-10 sm:top-8"
       >
-        <span className="h-[2px] w-8 bg-white" />
-        <span className="h-[2px] w-8 bg-white" />
+        <span />
+        <span />
       </button>
 
       {/* Fullscreen Editorial Menu Overlay (mirrors kissago.in menu-overlay) */}
