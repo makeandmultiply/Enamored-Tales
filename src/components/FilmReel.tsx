@@ -36,11 +36,15 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     let start = 0;
     let origin = 0;
     let dragged = false;
+    let snapTimer: number | undefined;
+    let compact = false;
+    let single = false;
 
     function draw() {
       // Reverse the second sequence and stagger it by half a loop.
       rows.forEach((row, line) => row.forEach((slide, index) => {
-        const slot = line ? (width <= 720 ? 2 : count / 2) - index - position : index + position;
+        const slot = line ? (single ? Math.ceil(count / 2) : count / 2) - index - position
+          : index + position - (compact && !single ? .5 : 0);
         const x = (slot - Math.round(slot / count) * count) * pitch;
         slide.style.transform = `translate3d(${x}px,0,0)`;
         const hidden = Math.abs(x) >= (width + card) / 2;
@@ -49,6 +53,9 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     }
 
     function resize() {
+      compact = window.matchMedia("(max-width: 1024px)").matches;
+      single = window.matchMedia("(max-width: 720px)").matches;
+      if (compact) position = target = Math.round(target);
       width = root.clientWidth;
       card = rows[0][0].getBoundingClientRect().width;
       pitch = card + parseFloat(getComputedStyle(tracks).rowGap);
@@ -72,6 +79,10 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
       }
     };
 
+    function snap() {
+      move.current(Math.round(target) - target);
+    }
+
     function wheel(event: WheelEvent) {
       if (event.ctrlKey) return;
       const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
@@ -80,10 +91,15 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
       event.stopPropagation();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pitch : 1;
       move.current(dx * unit / pitch);
+      if (compact) {
+        window.clearTimeout(snapTimer);
+        snapTimer = window.setTimeout(snap, 140);
+      }
     }
 
     function down(event: PointerEvent) {
       if (!event.isPrimary || event.button !== 0) return;
+      window.clearTimeout(snapTimer);
       pointer = event.pointerId;
       dragged = false;
       start = event.clientX;
@@ -100,7 +116,15 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     }
 
     function release(event: PointerEvent) {
-      if (event.pointerId === pointer) pointer = null;
+      if (event.pointerId !== pointer) return;
+      pointer = null;
+      if (compact) {
+        const distance = target - origin;
+        if (dragged && Math.abs(distance) > .16 && Math.abs(distance) < .5) {
+          target = Math.round(origin) + Math.sign(distance);
+        }
+        snap();
+      }
     }
 
     function preventDragClick(event: MouseEvent) {
@@ -124,6 +148,7 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     root.addEventListener("click", preventDragClick, { capture: true, signal });
     return () => {
       controller.abort();
+      window.clearTimeout(snapTimer);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
