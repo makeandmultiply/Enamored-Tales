@@ -223,18 +223,8 @@ body:has(.home-stage[data-revealed]) .opening-mark {
   translate: 0 0;
 }
 
-.home-hero > button {
-  opacity: 0;
-  transition: opacity 250ms;
-}
-
-.home-hero > button:is(:focus-visible, :hover),
-.home-hero > button[data-playing="false"] {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .opening-mark, .hero-wash, .hero-copy, .home-hero > button {
+  .opening-mark, .hero-wash, .hero-copy {
     transition: none;
   }
 }
