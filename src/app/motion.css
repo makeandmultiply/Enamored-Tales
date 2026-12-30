@@ -69,8 +69,7 @@
     }
 
     main .film-list article:nth-child(even) { --travel:-16%; }
-    main :is(.film-list, #project-film) .film-player:not(:focus-within),
-    main .reel-stage:not([data-loop]) li {
+    main :is(.film-list, #project-film) .film-player:not(:focus-within) {
       animation: film-slide auto linear both;
       animation-timeline: view();
     }

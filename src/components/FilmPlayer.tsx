@@ -6,13 +6,13 @@ import type { WeddingFilm } from "@/data/portfolio";
 import { useViewportVideo } from "./useViewportVideo";
 import { SoundButton } from "./SoundButton";
 
-export function FilmPlayer({ film, expand }: { film: WeddingFilm; expand?: () => void }) {
+export function FilmPlayer({ film, expand, onError }: { film: WeddingFilm; expand?: () => void; onError?: () => void }) {
   const { videoProps, muted, toggleSound, playing, togglePlayback } = useViewportVideo();
   const label = `${film.title}, ${film.category}`;
 
   return (
     <div className="film-player">
-      <video {...videoProps} controls={!expand} preload="none" poster={film.poster} src={film.src}
+      <video {...videoProps} onError={onError} controls={!expand} preload="none" poster={film.poster} src={film.src}
         aria-label={label} controlsList="nodownload" />
       {expand && (
         <>

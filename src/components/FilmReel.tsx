@@ -1,6 +1,5 @@
 "use client";
 
-import Lenis from "lenis";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { WEDDING_FILMS, type WeddingFilm } from "@/data/portfolio";
@@ -8,95 +7,149 @@ import { FilmPlayer } from "./FilmPlayer";
 
 const count = WEDDING_FILMS.length;
 
+function Preview({ index, expand }: { index: number; expand: (film: WeddingFilm) => void }) {
+  const [attempt, setAttempt] = useState(0);
+  const film = WEDDING_FILMS[(index + attempt) % count];
+  return (
+    <FilmPlayer key={film.slug} film={film} expand={() => expand(film)}
+      onError={() => { if (attempt < count - 1) setAttempt(attempt + 1); }} />
+  );
+}
+
 export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
   const stage = useRef<HTMLDivElement>(null);
-  const [current, setCurrent] = useState(0);
+  const move = useRef<(steps: number) => void>(() => {});
 
   useEffect(() => {
     const root = stage.current!;
-    const pin = root.firstElementChild as HTMLElement;
-    const slides = Array.from(root.querySelectorAll("li"));
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let selected = -1;
-    let previous = -1;
+    const tracks = root.querySelector(".reel-tracks")!;
+    const rows = Array.from(root.querySelectorAll("ul"), row => Array.from(row.children) as HTMLElement[]);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let position = 0;
+    let target = 0;
+    let frame = 0;
+    let last = 0;
+    let pitch = 1;
+    let width = 0;
+    let card = 0;
+    let pointer: number | null = null;
+    let start = 0;
+    let origin = 0;
+    let dragged = false;
 
-    function update() {
-
-      if (motion.matches) {
-        root.removeAttribute("data-loop");
-        for (const slide of slides) {
-          slide.inert = false;
-          slide.style.removeProperty("transform");
-        }
-        previous = -1;
-        return;
-      }
-      if (!root.hasAttribute("data-loop")) root.setAttribute("data-loop", "");
-      const range = root.offsetHeight - pin.offsetHeight;
-      const start = parseFloat(getComputedStyle(pin).top);
-      const progress = Math.max(0, Math.min(1, (start - root.getBoundingClientRect().top) / range));
-      if (progress === previous) return;
-      previous = progress;
-
-      // Hold each film briefly at centre, then ease it into the next slot.
-      const position = progress * count;
-      const step = Math.floor(position);
-      const t = Math.max(0, Math.min(1, (position - step - 0.18) / 0.64));
-      const offset = step + t * t * (3 - 2 * t);
-      const active = Math.round(offset) % count;
-      if (active !== selected) {
-        selected = active;
-        setCurrent(active);
-      }
-      slides.forEach((slide, index) => {
-        // Wrap only outside the viewport. Each project keeps one player.
-        const x = index - offset;
-        const distance = x - Math.round(x / count) * count;
-        slide.style.transform = `translate3d(${distance * 103}%, ${Math.min(Math.abs(distance), 1) * 5}%, 0)`;
-        if (slide.inert !== (index !== active)) slide.inert = index !== active;
-      });
+    function draw() {
+      // Reverse the second sequence and stagger it by half a loop.
+      rows.forEach((row, line) => row.forEach((slide, index) => {
+        const slot = line ? (width <= 720 ? 2 : count / 2) - index - position : index + position;
+        const x = (slot - Math.round(slot / count) * count) * pitch;
+        slide.style.transform = `translate3d(${x}px,0,0)`;
+        const hidden = Math.abs(x) >= (width + card) / 2;
+        if (slide.inert !== hidden) slide.inert = hidden;
+      }));
     }
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    motion.addEventListener("change", update);
+    function resize() {
+      width = root.clientWidth;
+      card = rows[0][0].getBoundingClientRect().width;
+      pitch = card + parseFloat(getComputedStyle(tracks).rowGap);
+      draw();
+    }
+
+    function animate(now: number) {
+      const dt = Math.min(50, now - last);
+      last = now;
+      position += (target - position) * (1 - Math.exp(-dt / (pointer === null ? 105 : 32)));
+      if (reduced.matches || Math.abs(position - target) * pitch < .25) position = target;
+      draw();
+      frame = position === target ? 0 : requestAnimationFrame(animate);
+    }
+
+    move.current = steps => {
+      target += steps;
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey) return;
+      const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      if (!dx || (!event.shiftKey && Math.abs(dx) < Math.abs(event.deltaY))) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pitch : 1;
+      move.current(dx * unit / pitch);
+    }
+
+    function down(event: PointerEvent) {
+      if (!event.isPrimary || event.button !== 0) return;
+      pointer = event.pointerId;
+      dragged = false;
+      start = event.clientX;
+      origin = position;
+    }
+
+    function drag(event: PointerEvent) {
+      if (pointer !== event.pointerId) return;
+      const dx = event.clientX - start;
+      if (!dragged && Math.abs(dx) < 6) return;
+      dragged = true;
+      root.setPointerCapture(event.pointerId);
+      move.current(origin + dx / pitch - target);
+    }
+
+    function release(event: PointerEvent) {
+      if (event.pointerId === pointer) pointer = null;
+    }
+
+    function preventDragClick(event: MouseEvent) {
+      if (dragged && event.detail) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragged = false;
+      }
+    }
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(root);
+    resize();
+    const controller = new AbortController();
+    const { signal } = controller;
+    root.addEventListener("wheel", wheel, { passive: false, signal });
+    root.addEventListener("pointerdown", down, { signal });
+    root.addEventListener("pointermove", drag, { signal });
+    root.addEventListener("pointerup", release, { signal });
+    root.addEventListener("pointercancel", release, { signal });
+    root.addEventListener("click", preventDragClick, { capture: true, signal });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      motion.removeEventListener("change", update);
+      controller.abort();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  function move(direction: number) {
-    const root = stage.current!;
-    const range = root.offsetHeight - root.firstElementChild!.clientHeight;
-    const top = root.getBoundingClientRect().top + window.scrollY
-      - parseFloat(getComputedStyle(root.firstElementChild!).top);
-    const step = Math.round((window.scrollY - top) / range * count);
-    const target = Math.max(0, Math.min(count, step)) + direction;
-    const slot = target < 0 ? count - 1 : target > count ? 1 : target;
-    const destination = top + slot / count * range;
-    const lenis = Lenis.get(document.documentElement);
-    if (lenis) lenis.scrollTo(destination, { immediate: Math.abs(slot - step) > 1 });
-    else window.scrollTo({ top: destination, behavior: "smooth" });
-  }
-
   return (
-    <div className="reel-stage" ref={stage} style={{ "--films": count } as React.CSSProperties}>
-      <div className="reel-pin">
-        <ul className="film-reel">
-          {WEDDING_FILMS.map(film => (
-            <li key={film.slug}>
-              <FilmPlayer film={film} expand={() => expand(film)} />
-            </li>
-          ))}
-        </ul>
-        <div className="reel-navigation">
-          <button onClick={() => move(-1)} aria-label="Previous film"><ArrowLeft size={20} /></button>
-          <span className="caption">{String(current + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-          <button onClick={() => move(1)} aria-label="Next film"><ArrowRight size={20} /></button>
-        </div>
+    <div className="reel-stage" ref={stage}
+      onDragStart={event => event.preventDefault()}
+      onKeyDown={event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          move.current(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}>
+      <div className="reel-tracks">
+        {[0, 1].map(line => (
+          <ul className="film-reel" key={line} aria-label={`Films row ${line + 1}`}>
+            {WEDDING_FILMS.map((film, index) => (
+              <li key={film.slug}><Preview index={index} expand={expand} /></li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <div className="reel-navigation">
+        <button onClick={() => move.current(-1)} aria-label="Slide films left"><ArrowLeft size={20} /></button>
+        <button onClick={() => move.current(1)} aria-label="Slide films right"><ArrowRight size={20} /></button>
       </div>
     </div>
   );

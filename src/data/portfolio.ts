@@ -338,7 +338,7 @@ export const WEDDING_FILMS: WeddingFilm[] = films.map(({ id, still, ...details }
   if (!story || !Object.hasOwn(frameSizes[story.slug], still)) throw new Error(`Missing project for film ${id}`);
   return {
     ...details, slug: story.slug, count: story.count,
-    title: story.couple, poster: imagePath(still), src: `/videos/${id}.mp4`,
+    title: story.couple, poster: imagePath(still), src: `/videos/${id === "nikhil-ritika" ? "nikhil-ritika-web" : id}.mp4`,
   };
 });
 
