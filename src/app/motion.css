@@ -63,7 +63,7 @@
     /* Separate the photo timeline from hover transforms and viewer controls. */
     main :is(.photo-mosaic > a, .photo-mosaic > button, .story-grid figure,
       .gallery-doors a, .studio-note > img, .studio-portrait figure,
-      .feature-stage > img, .next-story > img, .overflow-hidden > img):not(dialog *, :focus-within) {
+      .next-story > img, .overflow-hidden > img):not(dialog *, :focus-within) {
       animation: photo-slide auto linear both;
       animation-timeline: view();
     }
