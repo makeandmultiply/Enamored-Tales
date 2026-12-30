@@ -2,9 +2,9 @@ import { WEDDING_STORIES } from "@/data/portfolio";
 import { ProjectGrid } from "./ProjectGrid";
 
 const selection = [
-  "pink-and-marigold", "pranali-vivek-pre-wedding", "sampada",
-  "after-dark", "civil-wedding", "saurabh-pradnya",
-  "kalyani-akshay", "sp-wedding", "nikhil-ritika",
+  "ujwala-madhur", "pranali-vivek-pre-wedding", "sampada",
+  "after-dark", "akshata-mandar-wedding", "saurabh-pradnya",
+  "akshata-mandar-engagement", "sp-wedding", "nikhil-ritika",
 ];
 
 export function HomeFolioWall() {

@@ -11,7 +11,7 @@ export default function WeddingsPage() {
   return (
     <>
       <section className="inner-hero story-hero">
-        <Image src="/projects/2_5.webp" alt="Saurabh and Pradnya in a sunlit garden" fill priority className="object-cover object-[63%_50%] sm:object-center" sizes="100vw" />
+        <Image src="/projects/akshata-mandar-wedding-02.webp" alt="Akshata and Mandar sitting together beneath the reception lights" fill priority className="object-cover object-center" sizes="100vw" />
         <div className="relative">
           <div><span className="caption">— &nbsp; Featured</span><h1>Stories</h1></div>
           <p>Some days begin with a ring. Others start with a walk by the water. Here’s how each one unfolded.</p>

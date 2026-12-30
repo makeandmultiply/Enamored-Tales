@@ -51,6 +51,42 @@ interface Project {
 
 const projects: Project[] = [
   {
+    slug: "akshata-mandar-engagement", heroFocus: 21,
+    couple: "Akshata & Mandar",
+    tag: "Engagements",
+    title: "A ring between two smiles",
+    excerpt: "On a tree-lined path, Akshata wears a bright pink sari edged in green. Later, beneath a canopy of flowers, Mandar takes her hand. For one photograph they hold their rings up between them.",
+    frames: [
+      ["akshata-mandar-engagement-09", "Akshata and Mandar smiling with their rings in the foreground"],
+      ["akshata-mandar-engagement-01", "Akshata and Mandar walking together under the trees"],
+      ["akshata-mandar-engagement-43", "Mandar down on one knee at the ring ceremony"],
+    ],
+  },
+  {
+    slug: "ujwala-madhur", heroFocus: 27,
+    couple: "Ujwala & Madhur",
+    tag: "Weddings",
+    title: "Red silk in the garden",
+    excerpt: "Ujwala’s red blouse and Madhur’s red turban stand out against the dark garden. After the garlands and the wedding rituals, the two return for portraits in blush and black.",
+    frames: [
+      ["ujwala-madhur-20", "Ujwala and Madhur together against the dark leaves and hanging lights"],
+      ["ujwala-madhur-03", "Ujwala lit from the side in red and gold"],
+      ["ujwala-madhur-38", "The couple standing beneath a canopy of pale flowers"],
+    ],
+  },
+  {
+    slug: "akshata-mandar-wedding", heroFocus: 22,
+    couple: "Akshata & Mandar",
+    tag: "Weddings",
+    title: "Wedding and reception",
+    excerpt: "Pink silk and a cream wedding turban give way to teal and midnight blue. At the reception, Akshata and Mandar take a seat together under a curtain of golden lights.",
+    frames: [
+      ["akshata-mandar-wedding-01", "Akshata and Mandar seated together beneath golden lights"],
+      ["akshata-mandar-wedding-37", "The newlyweds touching foreheads in pink and cream"],
+      ["akshata-mandar-wedding-02", "A quiet moment on the reception sofa"],
+    ],
+  },
+  {
     slug: "kalyani-akshay", heroFocus: 12,
     couple: "Kalyani & Akshay",
     tag: "Engagements",

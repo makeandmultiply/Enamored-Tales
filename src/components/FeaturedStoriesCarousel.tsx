@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { WEDDING_STORIES } from "@/data/portfolio";
 
-const featured = ["saurabh-pradnya", "pink-and-marigold", "by-the-sea"].map(
+const featured = ["akshata-mandar-wedding", "saurabh-pradnya", "ujwala-madhur", "by-the-sea"].map(
   slug => WEDDING_STORIES.find(story => story.slug === slug)!
 );
 

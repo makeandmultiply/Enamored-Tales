@@ -6,9 +6,9 @@ import { GALLERY_CATEGORIES, WEDDING_STORIES, type GalleryCategory } from "@/dat
 import { ProjectGrid } from "./ProjectGrid";
 
 const entries = [
-  ["Weddings", "pink-and-marigold"],
+  ["Weddings", "ujwala-madhur"],
   ["Pre-wedding", "pranali-vivek-pre-wedding"],
-  ["Engagements", "kalyani-akshay"],
+  ["Engagements", "akshata-mandar-engagement"],
 ] as const;
 
 export function PortfolioGallery() {
