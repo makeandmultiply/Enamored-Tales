@@ -186,7 +186,7 @@ export function Navbar() {
             <div className="relative aspect-[4/5] max-w-sm ml-auto overflow-hidden border border-[#dfc798]/25 bg-[#141c10]">
               <Image
                 src={hoveredPreview}
-                alt="Enamored Tales preview"
+                alt=""
                 fill
                 sizes="380px"
                 className="object-cover transition-all duration-500"
@@ -223,7 +223,7 @@ export function Navbar() {
             <a
               href={STUDIO_CONTACT.instagramUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 hover:text-[#dfc798] transition-colors"
             >
               <InstagramIcon className="w-3.5 h-3.5 text-[#dfc798]" />
@@ -232,11 +232,11 @@ export function Navbar() {
             <a
               href={STUDIO_CONTACT.mapsUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 hover:text-[#dfc798] transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-[#dfc798]" />
-              <span>Studio Location</span>
+              <span>Find Us on Google</span>
             </a>
           </div>
         </div>

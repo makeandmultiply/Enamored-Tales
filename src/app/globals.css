@@ -176,21 +176,6 @@ html:has(dialog[open]) {
   padding: var(--section-y) var(--section-x);
 }
 
-.kg-section-head {
-  border-bottom: 1px solid var(--rule);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 3.5rem;
-  padding-bottom: 2rem;
-}
-
-.kg-section-dark .kg-section-head {
-  border-bottom-color: var(--rule-dark);
-}
-
 /* Editorial Buttons & Links */
 .kg-btn {
   height: 3.2rem;

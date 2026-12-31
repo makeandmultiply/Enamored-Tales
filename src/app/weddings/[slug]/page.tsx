@@ -1,3 +1,4 @@
+import { pageMetadata, PageSchema } from "@/data/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,10 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = WEDDING_STORIES.find((item) => item.slug === slug);
   if (!story) return { title: "Story Not Found" };
-  return {
-    title: `${story.couple} — ${story.tag}`,
-    description: story.excerpt,
-  };
+  return pageMetadata("/weddings/" + slug);
 }
 
 export default async function WeddingDetailPage({
@@ -40,8 +38,9 @@ export default async function WeddingDetailPage({
 
   return (
     <>
+      <PageSchema path={"/weddings/" + slug} />
       <section className="inner-hero story-hero">
-        <Image src={story.coverImage} alt={story.coverAlt} fill priority sizes="100vw"
+        <Image src={story.coverImage} alt={story.coverAlt} fill preload sizes="100vw"
           className="object-cover" style={{ objectPosition: story.heroPosition }} />
         <div className="relative">
           <div>

@@ -1,10 +1,8 @@
+import { pageMetadata, PageSchema } from "@/data/seo";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
-export const metadata = {
-  title: "Gallery",
-  description: "Explore wedding, engagement, maternity and family albums by Enamored Tales.",
-};
+export const metadata = pageMetadata("/portfolio");
 
 export default function PortfolioPage() {
-  return <PortfolioGallery />;
+  return <><PageSchema path="/portfolio" /><PortfolioGallery /></>;
 }

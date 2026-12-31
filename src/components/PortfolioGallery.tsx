@@ -22,8 +22,8 @@ export function PortfolioGallery() {
           const story = WEDDING_STORIES.find(item => item.slug === slug)!;
           return (
             <a href="#albums" key={tag} onClick={() => setCategory(tag)}>
-              <Image src={index === 1 ? "/projects/0_117.webp" : story.coverImage} alt="" fill
-                priority sizes="(max-width: 720px) 100vw, 33vw"
+              <Image src={index === 1 ? "/projects/0_117.webp" : story.coverImage} alt={index === 1 ? story.secondaryAlt : story.coverAlt} fill
+                preload={index === 0} sizes={index === 0 ? "(max-width:720px) 100vw, 33vw" : "(max-width:720px) 50vw, 33vw"}
                 className="object-cover" style={{objectPosition: index === 1 ? "center" : "50% 23%"}} />
               <span>{tag}</span>
             </a>

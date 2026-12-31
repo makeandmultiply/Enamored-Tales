@@ -1,10 +1,10 @@
 /* Keep related controls and their labels on the same scroll timeline. */
 @keyframes story-rise {
-  from { opacity: 0.08; translate: 0 26px; }
+  from { opacity: 0.72; translate: 0 26px; }
 }
 
 @keyframes story-title {
-  from { opacity: 0.18; translate: 0 42px; clip-path: inset(0 0 85%); }
+  from { opacity: 0.72; translate: 0 42px; clip-path: inset(0 0 85%); }
   to { clip-path: inset(-12% -5%); }
 }
 
@@ -15,9 +15,9 @@
 }
 
 @keyframes film-slide {
-  0% { translate:var(--travel, 16%) 5svh; opacity:.2; }
+  0% { translate:var(--travel, 16%) 5svh; opacity:.72; }
   24%, 76% { translate:0 0; opacity:1; }
-  100% { translate:calc(-1 * var(--travel, 16%)) -5svh; opacity:.2; }
+  100% { translate:calc(-1 * var(--travel, 16%)) -5svh; opacity:.72; }
 }
 
 @keyframes story-rule {
@@ -104,26 +104,6 @@
       animation-timeline: --hero;
       animation-range: exit 12% exit 95%;
     }
-
-    main .kg-section-head, main .kg-section-dark .kg-section-head {
-      position: relative;
-      border-bottom-color: transparent;
-      view-timeline-name: --chapter;
-    }
-
-    .kg-section-head::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 -1px;
-      height: 1px;
-      background: var(--rule);
-      transform-origin: left;
-      animation: story-rule auto ease-out backwards;
-      animation-timeline: --chapter;
-      animation-range: entry 25% cover 45%;
-    }
-
-    .kg-section-dark .kg-section-head::after { background: var(--rule-dark); }
 
     /* Bottom links have only the footer padding left to travel. */
     footer > div > div:last-child :is(p, a, button) {
@@ -246,3 +226,8 @@
 @media (scripting: none) {
   .home-stage { --reveal: 1; }
 }
+
+.hero-poster { position:absolute; inset:0; pointer-events:none; }
+.home-hero video[data-ready] + .hero-poster { visibility:hidden; }
+
+#project-film { overflow-x:clip; }

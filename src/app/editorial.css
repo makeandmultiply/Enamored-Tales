@@ -72,7 +72,7 @@ button, summary { cursor: pointer; }
   position: absolute; inset: auto 0 0; padding: 5vw 2vw 2vw;
   color: var(--paper); background: linear-gradient(transparent,rgb(10 19 8 / 75%));
 }
-.tile-label h3 { font-size: clamp(1.6rem,2.45vw,4rem); margin-top: .3em; }
+.tile-label :is(h2,h3) { font-size: clamp(1.6rem,2.45vw,4rem); margin-top: .3em; }
 @media (hover:hover) {
   .photo-mosaic .tile-label { opacity: 0; transition: opacity .4s; }
   .photo-mosaic a:is(:hover,:focus-visible) .tile-label { opacity: 1; }
@@ -234,7 +234,7 @@ dialog .film-player video { max-height:calc(90dvh - 9rem); }
 .studio-note { padding:8vw 7vw; align-items:center; gap:6vw; }
 .studio-note img { width:100%; aspect-ratio:5/4; object-fit:cover; }
 .studio-footer {
-  background:linear-gradient(rgb(20 28 16 / 89%),rgb(30 41 24 / 94%)),url('/projects/14-1.webp') center 45%/cover;
+  isolation:isolate; position:relative;
   background-color:var(--green-deep);
   color:var(--paper); padding:0 7vw;
 }
@@ -261,7 +261,7 @@ dialog .film-player video { max-height:calc(90dvh - 9rem); }
   .photo-mosaic a:last-child:nth-child(odd) figure { aspect-ratio:5/4; }
   .photo-mosaic .tile-label { padding:3rem .7rem .8rem; }
   .photo-mosaic .caption { font-size:9px; letter-spacing:.05em; }
-  .photo-mosaic h3 { font-size:1.37rem; }
+  .photo-mosaic h2 { font-size:1.37rem; }
   .archive { padding-inline:3vw; }
   .archive-filters { column-gap:1.3rem; }
   .archive header { padding:1rem 0 2rem; }
@@ -319,4 +319,33 @@ dialog .film-player video { max-height:calc(90dvh - 9rem); }
   .film-reel { grid-template-columns:100%; }
   .film-reel video { aspect-ratio:16/10; }
   .film-reel .film-title > span { font-size:clamp(1.3rem,6.3vw,1.85rem); }
+}
+
+.footer-photo { object-fit:cover; object-position:center 45%; opacity:.09; z-index:-1; pointer-events:none; }
+.wedding-index h1 { font-size:clamp(2rem,5.8vw,7rem); text-wrap:balance; }
+.cinema-title h1 { font-size:clamp(1.95rem,6.6vw,7.5rem); text-wrap:balance; }
+.studio-portrait h2.studio-belief { font-size:clamp(1.8rem,2.4vw,3rem); text-wrap:balance; }
+.service-collection { padding-top:max(8rem,10vw); }
+.service-collection header,.service-note { max-width:50rem; margin:0 auto 4rem; text-align:center; }
+.service-collection h1 { font-size:clamp(2.3rem,6vw,6.2rem); text-wrap:balance; }
+.service-collection p { max-width:54ch; margin:1.5rem auto; line-height:1.6; }
+.service-collection .story-grid:has(>a:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.service-note { margin:5rem auto 0; }
+.service-note a { margin:.5rem; }
+.enquiry-action p { font-size:.88rem; line-height:1.5; margin-top:.75rem; }
+.enquiry-action button { min-height:48px; width:100%; background:var(--green-deep); color:var(--paper); padding:1rem; }
+.enquiry-action button:disabled { opacity:.65; cursor:default; }
+.enquiry-action .outline-link { margin-top:1rem; }
+.studio-questions h2 { font-size:2rem; }
+.studio-questions summary,.enquiry-layout summary { padding:.85rem 0; }
+.studio-questions details { border-bottom:1px solid #1e291838; padding-bottom:.5rem; }
+.foot-links :is(a,button), .enquiry-layout>div a, .archive-filters button { min-height:44px; align-content:center; }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@media (max-width:720px) {
+  .foot-links { gap:.25rem 1rem; }
+  .enquiry-layout form { grid-template-columns:minmax(0,1fr); }
+  .wedding-index h1 { font-size:clamp(2rem,9vw,4rem); }
+  .service-collection :is(h1,h3), .cinema-title h1 { overflow-wrap:anywhere; }
+  .service-collection .story-grid h3 { font-size:clamp(1.6rem,6vw,2.2rem); }
+  .service-collection .story-grid, .service-collection .story-grid:has(>a:nth-child(2):last-child) { grid-template-columns:1fr; }
 }

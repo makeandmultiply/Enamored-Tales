@@ -1,3 +1,4 @@
+import { origin } from "@/data/seo";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
@@ -12,27 +13,21 @@ import { Preloader } from "@/components/Preloader";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: "400",
+  style: "italic",
+  preload: false,
   variable: "--font-cormorant",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "variable",
   variable: "--font-dm-sans",
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Enamored Tales — Wedding Films and Photography",
-    template: "%s — Enamored Tales",
-  },
-  description:
-    "Capturing your most cherished moments. Bespoke wedding films and documentary photography by Enamored Tales Photo & Films.",
-};
+export const metadata: Metadata = { metadataBase: new URL(origin), icons: { icon: "/images/logo-et.png" } };
 
 export default function RootLayout({
   children,
@@ -41,13 +36,13 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${cormorant.variable} ${dmSans.variable}`}
     >
       <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
         <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,500&amp;display=swap" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,500&amp;f[]=satoshi@400,500,700&amp;display=swap" />
       </head>
       <body className="min-h-screen flex flex-col paper-surface text-[#1e2918]">
         <Script id="photo-interactions" strategy="beforeInteractive">

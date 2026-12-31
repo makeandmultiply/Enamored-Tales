@@ -1,20 +1,19 @@
+import { pageMetadata, PageSchema } from "@/data/seo";
 import Image from "next/image";
 import { WEDDING_STORIES } from "@/data/portfolio";
 import { ProjectGrid } from "@/components/ProjectGrid";
 
-export const metadata = {
-  title: "Featured Stories",
-  description: "Weddings, engagements, portraits and family celebrations by Enamored Tales.",
-};
+export const metadata = pageMetadata("/weddings");
 
 export default function WeddingsPage() {
   return (
     <>
-      <section className="inner-hero story-hero">
-        <Image src="/projects/akshata-mandar-wedding-02.webp" alt="Akshata and Mandar sitting together beneath the reception lights" fill priority className="object-cover object-center" sizes="100vw" />
+      <PageSchema path="/weddings" />
+      <section className="inner-hero story-hero wedding-index">
+        <Image src="/projects/akshata-mandar-wedding-02.webp" alt="Akshata and Mandar sitting together beneath the reception lights" fill preload className="object-cover object-center" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" />
         <div className="relative">
-          <div><span className="caption">— &nbsp; Featured</span><h1>Stories</h1></div>
-          <p>Some days begin with a ring. Others start with a walk by the water. Here’s how each one unfolded.</p>
+          <div><span className="caption">— &nbsp; Featured</span><h1>Wedding Photography in Mumbai</h1></div>
+          <p>We photograph the rituals, people and unscripted moments that give every wedding its own character. Explore real celebrations documented by Enamored Tales.</p>
         </div>
         <a href="#collection" className="scroll-note">Scroll</a>
       </section>

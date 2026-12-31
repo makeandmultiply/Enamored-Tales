@@ -14,7 +14,7 @@ export const STUDIO_CONTACT = {
   brand: "Enamored Tales",
   subBrand: "Photo & Films",
   monogram: "ET.",
-  tagline: "CAPTURING YOUR MOST CHERISHED MOMENTS",
+  tagline: "Wedding photography and cinematic films in Mumbai",
   email: "enamoredtales@gmail.com",
   phoneRaw: "+919137641230",
   phoneDisplay: "+91 91376 41230",
@@ -22,7 +22,7 @@ export const STUDIO_CONTACT = {
   instagramHandle: "@enamored_tales_",
   instagramUrl:
     "https://www.instagram.com/enamored_tales_?evlk=YjkyMnQxNzc4YnRy&utm_source=qr",
-  mapsUrl: "https://maps.app.goo.gl/fpeXqfYqdXTESDbA7?g_st=ic",
+  mapsUrl: "https://share.google/4ILzPl01IKxTGJdrn",
 };
 
 export const GALLERY_CATEGORIES = [

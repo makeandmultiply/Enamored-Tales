@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/data/seo";
 import { STUDIO_CONTACT } from "@/data/portfolio";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-};
+export const metadata = pageMetadata("/terms");
 
 export default function TermsPage() {
   return (
     <div className="paper-surface pt-32 sm:pt-40 pb-24 px-6 sm:px-12">
+      <PageSchema path="/terms" />
       <div className="mx-auto max-w-3xl space-y-6">
         <p className="kg-eyebrow">Legal</p>
         <h1 className="font-serif text-5xl text-[#1e2918] font-light">

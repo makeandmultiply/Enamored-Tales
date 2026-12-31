@@ -1,31 +1,25 @@
-import type { Metadata } from "next";
+import { pageMetadata, PageSchema } from "@/data/seo";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { InstagramIcon } from "@/components/InstagramIcon";
 import { ContactInquiryForm } from "@/components/ContactInquiryForm";
 import { LotusDivider } from "@/components/LotusDivider";
 import { STUDIO_CONTACT } from "@/data/portfolio";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Check wedding date availability and connect with Enamored Tales Photo & Films.",
-};
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return (
     <div className="paper-surface pt-32 sm:pt-40 pb-24 px-6 sm:px-12">
+      <PageSchema path="/contact" />
       <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
-        {/* Left Info Column matching kissago.in/contact + real business card details */}
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-4">
             <p className="kg-eyebrow">Check Your Date</p>
             <h1 className="font-serif text-5xl sm:text-6xl font-light text-[#1e2918] leading-[1.04]">
-              Let&apos;s check <em>your date.</em>
+              Let&apos;s Check <em>Your Date.</em>
             </h1>
             <p className="kg-body">
-              We take on a limited number of weddings each season. The sooner
-              you write, the more likely your date is still open&mdash;peak-season
-              celebrations tend to book about a year ahead.
+              Planning a wedding or a couple session? Share your dates and venue with our Mumbai team. We also welcome commercial and interior photography enquiries.
             </p>
           </div>
 
@@ -43,7 +37,7 @@ export default function ContactPage() {
               >
                 <Mail className="w-4 h-4 text-[#4c6244] mt-1 shrink-0" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/60 block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/85 block">
                     Email
                   </span>
                   <span className="text-base group-hover:underline">
@@ -58,7 +52,7 @@ export default function ContactPage() {
               >
                 <Phone className="w-4 h-4 text-[#4c6244] mt-1 shrink-0" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/60 block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/85 block">
                     Phone
                   </span>
                   <span className="text-base group-hover:underline">
@@ -70,12 +64,12 @@ export default function ContactPage() {
               <a
                 href={STUDIO_CONTACT.whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-start gap-3.5 group"
               >
                 <MessageCircle className="w-4 h-4 text-[#4c6244] mt-1 shrink-0" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/60 block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/85 block">
                     WhatsApp
                   </span>
                   <span className="text-base group-hover:underline">
@@ -87,12 +81,12 @@ export default function ContactPage() {
               <a
                 href={STUDIO_CONTACT.instagramUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-start gap-3.5 group"
               >
                 <InstagramIcon className="w-4 h-4 text-[#4c6244] mt-1 shrink-0" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/60 block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/85 block">
                     Instagram
                   </span>
                   <span className="text-base group-hover:underline">
@@ -104,26 +98,27 @@ export default function ContactPage() {
               <a
                 href={STUDIO_CONTACT.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-start gap-3.5 group"
               >
                 <MapPin className="w-4 h-4 text-[#4c6244] mt-1 shrink-0" />
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/60 block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1e2918]/85 block">
                     Location
                   </span>
                   <span className="text-base group-hover:underline">
-                    View Studio on Google Maps
+                    Find Us on Google
                   </span>
                 </div>
               </a>
             </div>
 
-            <p className="text-xs italic text-[#1e2918]/65 pt-3 border-t border-[#1e2918]/15">
-              We answer every inquiry ourselves. If you have not heard back
-              within three working days, please write again or message us on
-              WhatsApp.
-            </p>
+            <div className="studio-questions">
+              <h2>Before you enquire</h2>
+              <details><summary>Where are you based?</summary><p>Enamored Tales is based in Mumbai, Maharashtra, India.</p></details>
+              <details><summary>Can we enquire about photos and films together?</summary><p>Yes. Choose photography and wedding films when you prepare your message.</p></details>
+              <details><summary>How do we check our date?</summary><p>Share your dates, venue and plans by WhatsApp or email. The studio confirms availability directly.</p></details>
+            </div>
           </div>
         </div>
 
