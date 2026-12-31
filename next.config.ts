@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return ["enamored-tales.vercel.app", "www.enamoredtales.com"].map(host => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
+      destination: "https://enamoredtales.com/:path*",
+      permanent: true,
+    }));
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [384, 480, 640, 750, 828, 960, 1080, 1280, 1600, 1920],

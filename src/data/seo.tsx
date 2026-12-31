@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { STUDIO_CONTACT as studio, WEDDING_STORIES } from "./portfolio";
 
-export const origin = "https://enamored-tales.vercel.app";
+export const origin = "https://enamoredtales.com";
 export const preview = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
 const absolute = (path: string) => new URL(path, origin).href;
 

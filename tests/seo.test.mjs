@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 const local = process.env.SITE_URL || "http://localhost:3000";
-const publicSite = "https://enamored-tales.vercel.app";
+const publicSite = "https://enamoredtales.com";
 const profile = "https://share.google/4ILzPl01IKxTGJdrn";
 
 test("legacy URLs go straight to their canonical pages", async () => {
