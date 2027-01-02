@@ -15,7 +15,7 @@ export const STUDIO_CONTACT = {
   subBrand: "Photo & Films",
   monogram: "ET.",
   tagline: "Wedding photography and cinematic films in Mumbai",
-  email: "enamoredtales@gmail.com",
+  email: "lordriteshh@gmail.com",
   phoneRaw: "+919137641230",
   phoneDisplay: "+91 91376 41230",
   whatsappUrl: "https://wa.me/919137641230",
