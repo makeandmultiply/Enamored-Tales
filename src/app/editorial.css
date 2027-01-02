@@ -134,9 +134,9 @@ button, summary { cursor: pointer; }
   from { opacity:0; translate:calc(var(--slide-from) * .08) 0; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .feature-photo[data-state="enter"] { animation:feature-enter .78s cubic-bezier(.22,.7,.25,1) both; }
-  .feature-photo[data-state="exit"] { animation:feature-exit .78s cubic-bezier(.22,.7,.25,1) both; }
-  .feature-photo[data-state="enter"] ~ .feature-copy { animation:feature-caption .6s ease-out both; }
+  .feature-photo[data-state="enter"] { animation:feature-enter 1.8s ease-in-out both; }
+  .feature-photo[data-state="exit"] { animation:feature-exit 1.8s ease-in-out both; }
+  .feature-photo[data-state="enter"] ~ .feature-copy { animation:feature-caption 1.2s ease-out both; }
 }
 .feature-controls { display:flex; flex:none; align-items:center; gap:.875rem; }
 .feature-controls button { border:1px solid; border-radius:50%; width:46px; height:46px; display:grid; place-items:center; }

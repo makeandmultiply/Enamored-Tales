@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { useAutoMotion } from "./useAutoMotion";
 import { useEffect, useRef, useState } from "react";
 import { WEDDING_FILMS, type WeddingFilm } from "@/data/portfolio";
 import { FilmPlayer } from "./FilmPlayer";
@@ -16,8 +17,11 @@ function Preview({ index, expand }: { index: number; expand: (film: WeddingFilm)
   );
 }
 
-export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
+export function FilmReel({ expand, expanded }: { expand: (film: WeddingFilm) => void; expanded: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
+  const motion = useAutoMotion(stage);
+  const [focused, setFocused] = useState(false);
+  const glide = useRef(false);
   const move = useRef<(steps: number) => void>(() => {});
 
   useEffect(() => {
@@ -55,7 +59,7 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     function resize() {
       compact = window.matchMedia("(max-width: 1024px)").matches;
       single = window.matchMedia("(max-width: 720px)").matches;
-      if (compact) position = target = Math.round(target);
+      if (compact && !glide.current) position = target = Math.round(target);
       width = root.clientWidth;
       card = rows[0][0].getBoundingClientRect().width;
       pitch = card + parseFloat(getComputedStyle(tracks).rowGap);
@@ -65,10 +69,16 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     function animate(now: number) {
       const dt = Math.min(50, now - last);
       last = now;
+      if (glide.current && pointer === null) {
+        // Move one card every 24 seconds without disturbing manual easing.
+        const drift = dt / 24000;
+        target -= drift;
+        position -= drift;
+      }
       position += (target - position) * (1 - Math.exp(-dt / (pointer === null ? 105 : 32)));
       if (reduced.matches || Math.abs(position - target) * pitch < .25) position = target;
       draw();
-      frame = position === target ? 0 : requestAnimationFrame(animate);
+      frame = position === target && !glide.current ? 0 : requestAnimationFrame(animate);
     }
 
     move.current = steps => {
@@ -118,9 +128,9 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     function release(event: PointerEvent) {
       if (event.pointerId !== pointer) return;
       pointer = null;
-      if (compact) {
+      if (compact && dragged) {
         const distance = target - origin;
-        if (dragged && Math.abs(distance) > .16 && Math.abs(distance) < .5) {
+        if (Math.abs(distance) > .16 && Math.abs(distance) < .5) {
           target = Math.round(origin) + Math.sign(distance);
         }
         snap();
@@ -143,8 +153,8 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
     root.addEventListener("wheel", wheel, { passive: false, signal });
     root.addEventListener("pointerdown", down, { signal });
     root.addEventListener("pointermove", drag, { signal });
-    root.addEventListener("pointerup", release, { signal });
-    root.addEventListener("pointercancel", release, { signal });
+    window.addEventListener("pointerup", release, { signal });
+    window.addEventListener("pointercancel", release, { signal });
     root.addEventListener("click", preventDragClick, { capture: true, signal });
     return () => {
       controller.abort();
@@ -153,6 +163,11 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
       cancelAnimationFrame(frame);
     };
   }, []);
+
+  useEffect(() => {
+    glide.current = motion.running && !expanded && !focused;
+    if (glide.current) move.current(0);
+  }, [motion.running, expanded, focused]);
 
   return (
     <div className="reel-stage" ref={stage}
@@ -163,7 +178,7 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
           move.current(event.key === "ArrowLeft" ? -1 : 1);
         }
       }}>
-      <div className="reel-tracks">
+      <div className="reel-tracks" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
         {[0, 1].map(line => (
           <ul className="film-reel" key={line} aria-label={`Films row ${line + 1}`}>
             {WEDDING_FILMS.map((film, index) => (
@@ -174,6 +189,9 @@ export function FilmReel({ expand }: { expand: (film: WeddingFilm) => void }) {
       </div>
       <div className="reel-navigation">
         <button onClick={() => move.current(-1)} aria-label="Slide films left"><ArrowLeft size={20} /></button>
+        <button aria-label={motion.enabled ? "Pause film movement" : "Play film movement"} onClick={motion.toggle}>
+          {motion.enabled ? <Pause size={18} /> : <Play size={18} />}
+        </button>
         <button onClick={() => move.current(1)} aria-label="Slide films right"><ArrowRight size={20} /></button>
       </div>
     </div>

@@ -31,7 +31,7 @@ export function FilmsShowcase({ archive = false }: { archive?: boolean }) {
 
   return (
     <>
-      <FilmReel expand={film => {
+      <FilmReel expanded={!!active} expand={film => {
         setActive(film);
         dialog.current?.showModal();
       }} />
