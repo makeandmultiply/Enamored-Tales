@@ -44,6 +44,20 @@ interface Project {
 
 const projects: Project[] = [
   {
+    slug: "aniket-harshada", heroFocus: 31,
+    couple: "Aniket & Harshada",
+    tag: "Weddings",
+    title: "A shower of rose petals",
+    excerpt: "Harshada arrives in red silk edged with green. During the ceremony, Aniket leans in close and Harshada smiles. Later, they stand with their heads together as rose petals fall around them.",
+    frames: [
+      ["aniket-harshada-36", "Aniket and Harshada smiling together as pink petals fall around them"],
+      ["aniket-harshada-07", "Harshada in a red sari beneath strings of white flowers"],
+      ["aniket-harshada-19", "Aniket leaning towards Harshada during their wedding ceremony"],
+      ["aniket-harshada-04", "Aniket looking over his shoulder in a red wedding turban"],
+      ["aniket-harshada-32", "The newlyweds wearing flower garlands against a dark backdrop"],
+    ],
+  },
+  {
     slug: "akshata-mandar-engagement", heroFocus: 21,
     couple: "Akshata & Mandar",
     tag: "Engagements",
